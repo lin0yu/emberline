@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>向尸潮开炮 4.0 · 18技能5大流派爽玩版</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b2e 0%, #0b0d14 65%, #040508 100%);
+      color: #f8fafc;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    .hidden { display: none !important; }
+    .btn-press { transition: transform 0.1s ease, filter 0.15s ease; }
+    .btn-press:active { transform: scale(0.95); }
+
+    .game-shell {
+      width: 100%; max-width: 460px; height: 100vh; height: 100dvh;
+      margin: 0 auto; display: flex; flex-direction: column; position: relative;
+      background: #0d1117; box-shadow: 0 0 70px rgba(0,0,0,0.88); overflow: hidden;
+    }
+    @media (min-width: 520px) {
+      .game-shell {
+        height: min(96dvh, 860px);
+        margin-top: min(2dvh, 18px);
+        border-radius: 26px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+      }
+    }
+
+    /* Top HUD */
+    .top-hud {
+      padding: 9px 11px 6px; background: rgba(11, 15, 25, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16); flex-shrink: 0; z-index: 10;
+    }
+    .hud-row1 { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .stage-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      background: rgba(244, 63, 94, 0.2); border: 1px solid rgba(251, 113, 133, 0.42);
+      font-size: 11px; font-weight: 900; color: #fda4af; white-space: nowrap;
+    }
+    .upg-pill {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 11px; font-weight: 900; color: #7dd3fc; white-space: nowrap;
+    }
+    .hud-btns { display: flex; align-items: center; gap: 4px; }
+    .mini-btn {
+      padding: 4px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+      background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(148, 163, 184, 0.24); color: #e2e8f0;
+    }
+    .mini-btn.rev { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7; }
+    .mini-btn.guide { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+
+    /* 10-Step XP & Upgrade Segments */
+    .xp-wrap { margin-top: 6px; }
+    .xp-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #94a3b8; margin-bottom: 3px; }
+    .xp-bar-bg { width: 100%; height: 6px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .xp-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e); transition: width 0.12s ease; }
+
+    .ten-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 4px; }
+    .ten-dot {
+      height: 5px; border-radius: 999px; background: #1e293b; border: 1px solid rgba(148,163,184,0.16);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ten-dot.done { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
+    .ten-dot.boss { border-color: rgba(244, 63, 94, 0.6); }
+    .ten-dot.boss.done { background: #f43f5e; box-shadow: 0 0 8px rgba(244, 63, 94, 0.9); }
+
+    /* Synergy Strip */
+    .syn-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 5px; }
+    .syn-chip {
+      padding: 3px 6px; border-radius: 8px; font-size: 10px; font-weight: 800;
+      background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex; align-items: center; justify-content: space-between; color: #cbd5e1;
+    }
+    .syn-chip.evolved {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.3), rgba(244, 63, 94, 0.3));
+      border-color: #fbbf24; color: #fef08a; box-shadow: 0 0 10px rgba(251, 191, 36, 0.28);
+    }
+
+    /* Main Battlefield Canvas */
+    .arena-wrap { flex: 1; min-height: 0; position: relative; background: #0a0e17; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .combo-badge {
+      position: absolute; top: 10px; left: 10px; z-index: 11; pointer-events: none;
+      padding: 4px 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(251, 146, 60, 0.55); font-size: 11px; font-weight: 900; color: #fdba74;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.25);
+    }
+    .surge-banner {
+      position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 15; pointer-events: none;
+      padding: 5px 14px; border-radius: 999px; background: rgba(159, 18, 57, 0.92);
+      border: 1.5px solid #fb7185; font-size: 12px; font-weight: 900; color: #fff1f2;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.65); white-space: nowrap;
+    }
+    .move-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); pointer-events: none;
+      padding: 3px 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25); font-size: 10px; font-weight: 700; color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* Boss HP Overlay */
+    .boss-bar {
+      position: absolute; top: 8px; left: 12px; right: 12px; z-index: 12;
+      padding: 6px 10px; border-radius: 12px; background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid rgba(244, 63, 94, 0.7); box-shadow: 0 6px 22px rgba(244,63,94,0.32);
+    }
+    .boss-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; color: #fda4af; margin-bottom: 4px; }
+    .boss-track { width: 100%; height: 8px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .boss-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #dc2626, #f43f5e, #fb923c); transition: width 0.1s linear; }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      padding: 7px 11px 10px; background: rgba(11, 15, 25, 0.96);
+      border-top: 1px solid rgba(148, 163, 184, 0.16); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 7px;
+    }
+    .wall-hp-wrap { flex: 1; min-width: 0; }
+    .wall-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #cbd5e1; margin-bottom: 3px; }
+    .wall-track { width: 100%; height: 8px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .wall-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.15s ease; }
+
+    .ult-btn {
+      padding: 6px 9px; border-radius: 12px; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+      background: linear-gradient(135deg, #2563eb, #7c3aed); color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.5); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+      display: flex; flex-direction: column; align-items: center; line-height: 1.15;
+    }
+    .ult-btn.cooling { background: #1e293b; color: #94a3b8; border-color: #334155; box-shadow: none; }
+    .nuke-btn {
+      padding: 7px 9px; border-radius: 12px; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+      background: linear-gradient(135deg, #f59e0b, #ef4444); color: #ffffff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Toast */
+    .toast {
+      pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 38;
+      padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.55); color: #fef08a; font-size: 12px; font-weight: 900;
+      white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+    }
+    .toast.show { opacity: 1; }
+
+    /* Modals */
+    .modal-overlay {
+      position: absolute; inset: 0; z-index: 42;
+      background: rgba(4, 7, 15, 0.88); backdrop-filter: blur(7px);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-card {
+      width: 100%; max-width: 396px; max-height: 92%; overflow-y: auto; border-radius: 22px;
+      background: #0f172a; border: 1.5px solid rgba(56, 189, 248, 0.35);
+      padding: 15px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    }
+
+    /* Hero Select Cards */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; text-align: left; }
+    .hero-card {
+      padding: 10px; border-radius: 15px; background: #1e293b; border: 1.5px solid rgba(148,163,184,0.22);
+      position: relative; display: flex; flex-direction: column; gap: 4px;
+    }
+    .hero-card.selected {
+      border-color: #38bdf8; background: linear-gradient(160deg, rgba(14,165,233,0.24), rgba(15,23,42,0.95));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+    .hero-card.ssr-locked { border-color: rgba(251, 191, 36, 0.45); }
+    .hero-tag {
+      position: absolute; top: 7px; right: 7px; font-size: 9px; font-weight: 900;
+      padding: 2px 6px; border-radius: 999px;
+    }
+    .hero-top { display: flex; align-items: center; gap: 6px; }
+    .hero-ava { font-size: 24px; line-height: 1; }
+    .hero-name { font-size: 13px; font-weight: 900; color: #ffffff; }
+    .hero-role { font-size: 10px; color: #94a3b8; font-weight: 700; }
+    .hero-skill { font-size: 10px; color: #cbd5e1; line-height: 1.35; margin-top: 2px; }
+    .hero-ult { font-size: 10px; color: #fde68a; font-weight: 800; line-height: 1.3; }
+
+    /* Stage Selector Grid */
+    .stage-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .stage-cell {
+      padding: 8px 4px; border-radius: 10px; background: #1e293b; border: 1px solid #334155;
+      font-size: 12px; font-weight: 900; color: #e2e8f0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .stage-cell.cur { border-color: #38bdf8; background: rgba(56,189,248,0.22); color: #ffffff; }
+    .stage-cell.hard { border-color: rgba(244,63,94,0.5); }
+    .stage-cell small { font-size: 8.5px; color: #94a3b8; font-weight: 700; }
+
+    /* 3-Choice Upgrade Cards */
+    .choices-list { display: flex; flex-direction: column; gap: 8px; margin: 11px 0; text-align: left; }
+    .choice-card {
+      width: 100%; padding: 10px 11px; border-radius: 15px; position: relative;
+      background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .choice-card:hover { border-color: #38bdf8; }
+    .choice-card.double-card {
+      border-color: #facc15;
+      background: linear-gradient(135deg, rgba(161, 98, 7, 0.55) 0%, rgba(126, 34, 206, 0.45) 55%, rgba(15, 23, 42, 0.96) 100%);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.42);
+    }
+    .choice-card.synergy-hot {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45) 0%, rgba(15, 23, 42, 0.96) 100%);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+    }
+    .choice-icon {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .choice-body { flex: 1; min-width: 0; }
+    .choice-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .choice-name { font-size: 13.5px; font-weight: 900; color: #ffffff; }
+    .choice-lv { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .choice-desc { font-size: 11px; color: #cbd5e1; margin-top: 2px; line-height: 1.35; }
+    .choice-syn-tag {
+      display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px; background: rgba(251, 191, 36, 0.22); color: #fde047;
+    }
+
+    .ad-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
+    .cta-btn {
+      width: 100%; padding: 10px 12px; border-radius: 14px; font-size: 12px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .cta-sky { background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd; }
+    .cta-pink { background: linear-gradient(90deg, #f43f5e, #ec4899, #a855f7); color: #ffffff; }
+    .cta-green { background: linear-gradient(90deg, #10b981, #34d399); color: #022c22; }
+    .cta-muted { background: #1e293b; color: #cbd5e1; }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 12px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.1s linear; }
+    .recipe-box {
+      padding: 9px 10px; border-radius: 13px; background: #1e293b; border: 1px solid rgba(148,163,184,0.2);
+      text-align: left; margin-bottom: 8px;
+    }
+    .zombie-dex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; text-align: left; margin-bottom: 10px; }
+    .dex-item { padding: 7px 8px; border-radius: 10px; background: #1e293b; border: 1px solid rgba(148,163,184,0.16); font-size: 10.5px; }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top HUD -->
+    <header class="top-hud">
+      <div class="hud-row1">
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button id="stagePill" class="stage-pill btn-press" title="切换30关战役地图">第1关·废弃高速 ▾</button>
+          <span id="upgPill" class="upg-pill">升级 0/10</span>
+        </div>
+        <div class="hud-btns">
+          <button id="btnHeroSwitch" class="mini-btn btn-press">🦸 换人</button>
+          <button id="btnGuide" class="mini-btn guide btn-press">📖 图鉴</button>
+          <button id="btnMetrics" class="mini-btn rev btn-press">💰 <span id="hudRev">¥0.00</span></button>
+          <button id="btnPause" class="mini-btn btn-press" title="暂停游戏 (P/Esc)" aria-label="暂停游戏">⏸️</button>
+          <button id="btnSound" class="mini-btn btn-press" aria-label="音效开关">🔊</button>
+        </div>
+      </div>
+
+      <div class="xp-wrap">
+        <div class="xp-meta">
+          <span id="xpLabel">左右拖动/A·D键移动角色走位射击！</span>
+          <span id="killCount">击杀 0</span>
+        </div>
+        <div class="xp-bar-bg"><div id="xpFill" class="xp-bar-fill"></div></div>
+        <div id="tenDots" class="ten-dots"></div>
+      </div>
+
+      <div id="synStrip" class="syn-strip"></div>
+    </header>
+
+    <!-- Battlefield -->
+    <main class="arena-wrap">
+      <canvas id="battleCanvas"></canvas>
+      <div id="comboBadge" class="combo-badge hidden">🔥 0 连杀 · 伤害+0%</div>
+      <div id="surgeBanner" class="surge-banner hidden">🚨 精英尸潮狂奔来袭！注意走位集火！</div>
+      <div class="move-hint">👈 左右走位直线瞄准射击（小怪无子弹，仅Boss发弹幕）👉</div>
+
+      <!-- Boss HP Bar -->
+      <div id="bossBar" class="boss-bar hidden">
+        <div class="boss-top">
+          <span id="bossName">👑 深渊尸王 BOSS 降临！</span>
+          <span id="bossHpText">5000 / 5000</span>
+        </div>
+        <div class="boss-track"><div id="bossFill" class="boss-fill"></div></div>
+      </div>
+
+      <div id="toast" class="toast">提示信息</div>
+    </main>
+
+    <!-- Bottom Wall HP + Hero Ultimate + Nuke -->
+    <footer class="bottom-bar">
+      <div class="wall-hp-wrap">
+        <div class="wall-meta">
+          <span id="heroHudLabel">🛡️ 防线耐久</span>
+          <span id="wallHpText">420 / 420</span>
+        </div>
+        <div class="wall-track"><div id="wallFill" class="wall-fill"></div></div>
+      </div>
+      <button id="btnUlt" class="ult-btn btn-press">
+        <span id="ultLabel">⚡ 释放大招</span>
+        <small id="ultCd" style="font-size:9px;opacity:0.9;">已就绪</small>
+      </button>
+      <button id="btnNuke" class="nuke-btn btn-press">☢️ 核弹 (📺)</button>
+    </footer>
+
+    <!-- Modal: Character Select Lobby -->
+    <div id="heroModal" class="modal-overlay">
+      <div class="modal-card">
+        <div style="font-size:11px;font-weight:900;color:#fda4af;">🔥 24种独立人形僵尸 · 左右走位射击 · 30关战役</div>
+        <h2 style="margin:3px 0 2px;font-size:19px;font-weight:900;color:#ffffff;">选择你的出战英雄</h2>
+        <p style="margin:0;font-size:11px;color:#94a3b8;">左右滑屏/键盘A·D自由走位瞄准，仅大Boss会发射弹幕需走位躲避</p>
+
+        <div id="heroGrid" class="hero-grid"></div>
+
+        <div style="display:flex;gap:8px;">
+          <button id="btnOpenStagesFromLobby" class="cta-btn cta-sky btn-press" style="flex:0.85;">🗺️ 选关 (共30关)</button>
+          <button id="btnStartBattle" class="cta-btn cta-green btn-press" style="flex:1.15;">🚀 立即出战第 1 关</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: 30-Stage Campaign Selector -->
+    <div id="stageModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h3 style="margin:0;font-size:16px;font-weight:900;color:#fde68a;">🗺️ 30 关末日战役地图</h3>
+          <button id="btnCloseStage" class="mini-btn btn-press">✕</button>
+        </div>
+        <p style="margin:0;font-size:10.5px;color:#94a3b8;text-align:left;">
+          每关逐步解锁 20 种特色人形僵尸 + 4 大专属弹幕 Boss，<strong style="color:#fda4af;">第 3 关起魔鬼难度飙升</strong>！
+        </p>
+        <div id="stageGrid" class="stage-grid"></div>
+      </div>
+    </div>
+
+    <!-- Modal: 3-Choice Equipment Upgrade -->
+    <div id="upgradeModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div style="font-size:11px;font-weight:800;color:#7dd3fc;">⚡ 精准升级 · 第 <span id="modalUpgIdx">1</span> / 10 次</div>
+        <h2 style="margin:3px 0 2px;font-size:18px;font-weight:900;color:#ffffff;">选择一项装备强化</h2>
+        <p id="upgTip" style="margin:0;font-size:11px;color:#94a3b8;">精准凑齐同流派 3 件核心装备，立刻觉醒【神器进化】！</p>
+
+        <div id="choicesList" class="choices-list"></div>
+
+        <div class="ad-row">
+          <button id="btnReroll" class="cta-btn cta-sky btn-press">🔄 刷新3张 (📺)</button>
+          <button id="btnTakeAll" class="cta-btn cta-pink btn-press">🔥 三张全都要 (📺)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Synergy Guide & 24-Zombie Codex -->
+    <div id="guideModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15px;font-weight:900;color:#fde68a;">📖 神器搭配 & 24种人形僵尸图鉴</h3>
+          <button id="btnCloseGuide" class="mini-btn btn-press">✕</button>
+        </div>
+        <div id="recipeList"></div>
+        <div style="text-align:left;font-size:11.5px;font-weight:900;color:#fda4af;margin:8px 0 6px;">🧟 全 24 种独立僵尸图鉴（含 4 大 Boss）：</div>
+        <div id="zombieDexGrid" class="zombie-dex-grid"></div>
+        <button id="btnGuideOk" class="cta-btn cta-green btn-press">明白了，回去战斗！</button>
+      </div>
+    </div>
+
+    <!-- Modal: Stage Clear / Game Over -->
+    <div id="endModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div id="endEmoji" style="font-size:44px;margin-bottom:6px;">🏆</div>
+        <h2 id="endTitle" style="margin:0;font-size:20px;font-weight:900;color:#fde047;">第 1 关 通关！</h2>
+        <p id="endSub" style="margin:6px 0 14px;font-size:12px;color:#cbd5e1;line-height:1.5;">成功击杀大 Boss！</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button id="btnEndPrimary" class="cta-btn cta-green btn-press">挑战下一关 →</button>
+          <button id="btnEndShare" class="cta-btn cta-pink btn-press">🎬 发抖音炫耀极限走位通关（模拟裂变）</button>
+          <button id="btnEndRestart" class="cta-btn cta-muted btn-press">重新挑战本关</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Simulated Douyin Rewarded Video Ad -->
+    <div id="adModal" class="modal-overlay hidden" style="z-index:55;background:rgba(2,6,23,0.95);">
+      <div class="modal-card" style="max-width:320px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:10px;">
+          <span style="padding:2px 8px;border-radius:6px;background:#1e293b;color:#e2e8f0;">模拟抖音激励视频</span>
+          <span id="adCount" style="color:#fbbf24;font-weight:800;">3 秒后领奖</span>
+        </div>
+        <div style="font-size:36px;margin-bottom:6px;">🎬</div>
+        <div id="adTitle" style="font-size:15px;font-weight:900;color:#ffffff;">完播领取超级强化</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:4px;">真实上线自动对接 <code style="color:#7dd3fc;">tt.createRewardedVideoAd</code></div>
+        <div class="progress-track"><div id="adFill" class="progress-fill"></div></div>
+        <div style="margin-top:8px;font-size:11px;color:#6ee7b7;font-weight:800;">完播预估开发者收益 +¥0.15</div>
+        <button id="btnAdClaim" disabled class="cta-btn cta-muted" style="margin-top:12px;opacity:0.6;cursor:not-allowed;">广告播放中...</button>
+      </div>
+    </div>
+
+    <!-- Modal: Pause Menu -->
+    <div id="pauseModal" class="modal-overlay hidden">
+      <div class="modal-card" style="max-width:320px;">
+        <div style="font-size:36px;margin-bottom:4px;">⏸️</div>
+        <h2 style="margin:0 0 4px;font-size:19px;font-weight:900;color:#ffffff;">战斗已暂停</h2>
+        <p style="margin:0 0 14px;font-size:11px;color:#94a3b8;">调整好状态随时回到防线（快捷键 P / Esc）</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button id="btnResume" class="cta-btn cta-green btn-press">▶️ 继续战斗</button>
+          <button id="btnPauseRestart" class="cta-btn cta-sky btn-press">🔄 重新挑战本关</button>
+          <button id="btnPauseStages" class="cta-btn cta-muted btn-press">🗺️ 切换 30 关地图</button>
+          <button id="btnPauseHero" class="cta-btn cta-muted btn-press">🦸 返回更换英雄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Monetization Metrics -->
+    <div id="metricsModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:16px;font-weight:900;color:#6ee7b7;">💰 变现与留存透视面板</h3>
+          <button id="btnCloseMetrics" class="mini-btn btn-press">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;text-align:left;">
+          <div style="padding:10px;border-radius:12px;background:#1e293b;">
+            <div style="font-size:10px;color:#94a3b8;">激励视频完播</div>
+            <div id="stAds" style="font-size:18px;font-weight:900;color:#34d399;">0 次</div>
+          </div>
+          <div style="padding:10px;border-radius:12px;background:#1e293b;">
+            <div style="font-size:10px;color:#94a3b8;">模拟本局收益</div>
+            <div id="stRev" style="font-size:18px;font-weight:900;color:#fde047;">¥0.00</div>
+          </div>
+        </div>
+        <div style="padding:10px;border-radius:12px;background:#1e293b;text-align:left;font-size:11px;color:#cbd5e1;line-height:1.55;">
+          <strong style="color:#fde68a;">3.0 走位版本为什么更容易在抖音起量？</strong><br />
+          1. <strong>左右走位躲 Boss 弹幕 + 抢补给箱</strong>：短视频极易拍出“残血丝滑走位反杀尸王”的高光画面。<br />
+          2. <strong>24 种特色人形僵尸</strong>：社畜、锥头、道士、小丑、防暴特警自带话题梗，留存远高于单调小怪。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Web Audio Synth
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null, muted = false;
+      function c() {
+        if (muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function play(type, f1, f2, dur, vol, delay = 0) {
+        const a = c(); if (!a) return;
+        const t = a.currentTime + delay;
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f1, t);
+        if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(a.destination);
+        o.start(t); o.stop(t + dur + 0.02);
+      }
+      return {
+        shoot(ev) { play(ev ? 'sawtooth' : 'triangle', ev ? 330 : 480, 110, 0.055, 0.05); },
+        hit(crit) { play('sine', crit ? 920 : 260, crit ? 1420 : 150, 0.045, crit ? 0.07 : 0.035); },
+        wallHit() { play('sawtooth', 140, 58, 0.12, 0.12); },
+        pickup() { play('sine', 660, 1100, 0.14, 0.12); },
+        zap() { play('sawtooth', 1250, 380, 0.08, 0.065); },
+        boom() { play('sawtooth', 145, 30, 0.38, 0.2); },
+        ult() { [330, 494, 659, 988].forEach((f, i) => play('sawtooth', f, f * 1.12, 0.25, 0.12, i * 0.05)); },
+        levelUp() { [523, 659, 784].forEach((f, i) => play('triangle', f, f * 1.05, 0.16, 0.12, i * 0.055)); },
+        evolve() { [523, 659, 784, 1046, 1318].forEach((f, i) => play('triangle', f, f * 1.04, 0.32, 0.15, i * 0.06)); },
+        bossWarn() { play('sawtooth', 175, 120, 0.34, 0.14, 0); play('sawtooth', 175, 120, 0.34, 0.14, 0.38); },
+        toggle() { muted = !muted; return muted; }
+      };
+    })();
+
+    // =========================================================================
+    // 2. 24 Distinct Humanoid Zombies (20 Regular/Elite + 4 Giant Bosses!)
+    //    NO regular zombie shoots projectiles — ONLY Bosses fire dodgeable shots!
+    // =========================================================================
+    const ZOMBIE_CATALOG = [
+      { key: 'office',     name: '加班社畜尸',   skin: '#86efac', shirt: '#f1f5f9', pants: '#334155', hat: 'tie',       prop: 'briefcase', hp: 82,  spd: 42, scale: 1.0,  dmg: 20, xp: 12, behavior: 'normal',  minStage: 1 },
+      { key: 'worker',     name: '工地安全帽尸', skin: '#6ee7b7', shirt: '#f97316', pants: '#1e3a8a', hat: 'hardhat',   prop: 'wrench',    hp: 118, spd: 37, scale: 1.04, dmg: 24, xp: 14, behavior: 'armor',   minStage: 1 },
+      { key: 'cone',       name: '路障锥头尸',   skin: '#86efac', shirt: '#475569', pants: '#1e293b', hat: 'cone',      prop: 'none',      hp: 150, spd: 34, scale: 1.05, dmg: 26, xp: 16, behavior: 'armor',   minStage: 1 },
+      { key: 'nurse',      name: '变异护士尸',   skin: '#a7f3d0', shirt: '#ffffff', pants: '#cbd5e1', hat: 'nursecap',  prop: 'syringe',   hp: 74,  spd: 58, scale: 0.96, dmg: 22, xp: 14, behavior: 'fast',    minStage: 1 },
+      { key: 'bball',      name: '街头球星尸',   skin: '#6ee7b7', shirt: '#dc2626', pants: '#991b1b', hat: 'headband',  prop: 'none',      hp: 76,  spd: 72, scale: 1.02, dmg: 24, xp: 15, behavior: 'fast',    minStage: 1 },
+      { key: 'chef',       name: '屠夫厨师尸',   skin: '#86efac', shirt: '#f8fafc', pants: '#374151', hat: 'chefhat',   prop: 'cleaver',   hp: 135, spd: 40, scale: 1.12, dmg: 34, xp: 18, behavior: 'heavy',   minStage: 1 },
+      { key: 'police',     name: '沦陷警官尸',   skin: '#6ee7b7', shirt: '#1d4ed8', pants: '#0f172a', hat: 'policecap', prop: 'baton',     hp: 128, spd: 44, scale: 1.04, dmg: 28, xp: 16, behavior: 'normal',  minStage: 1 },
+      { key: 'doctor',     name: '疯癫医生尸',   skin: '#bbf7d0', shirt: '#e2e8f0', pants: '#475569', hat: 'glasses',   prop: 'none',      hp: 98,  spd: 46, scale: 1.0,  dmg: 25, xp: 15, behavior: 'normal',  minStage: 2 },
+      { key: 'swat',       name: '特警防暴尸',   skin: '#64748b', shirt: '#1e293b', pants: '#0f172a', hat: 'swathelm',  prop: 'shield',    hp: 245, spd: 28, scale: 1.18, dmg: 40, xp: 24, behavior: 'shield',  minStage: 2 },
+      { key: 'punk',       name: '摇滚朋克尸',   skin: '#a7f3d0', shirt: '#18181b', pants: '#3f3f46', hat: 'mohawk',    prop: 'guitar',    hp: 84,  spd: 70, scale: 1.0,  dmg: 28, xp: 16, behavior: 'fast',    minStage: 2 },
+      { key: 'clown',      name: '诡异小丑尸',   skin: '#f8fafc', shirt: '#ec4899', pants: '#eab308', hat: 'clown',     prop: 'none',      hp: 105, spd: 54, scale: 1.02, dmg: 28, xp: 18, behavior: 'zigzag',  minStage: 2 },
+      { key: 'fireman',    name: '烈焰消防员尸', skin: '#6ee7b7', shirt: '#eab308', pants: '#a16207', hat: 'firehelm',  prop: 'axe',       hp: 190, spd: 36, scale: 1.12, dmg: 36, xp: 20, behavior: 'fireres', minStage: 2 },
+      { key: 'hazmat',     name: '生化防护服尸', skin: '#a3e635', shirt: '#facc15', pants: '#ca8a04', hat: 'gasmask',   prop: 'tank',      hp: 165, spd: 38, scale: 1.08, dmg: 32, xp: 20, behavior: 'armor',   minStage: 3 },
+      { key: 'bomber',     name: '自爆瓦斯尸',   skin: '#fca5a5', shirt: '#991b1b', pants: '#450a0a', hat: 'bandana',   prop: 'bomb',      hp: 118, spd: 58, scale: 1.14, dmg: 110,xp: 22, behavior: 'bomber',  minStage: 3 },
+      { key: 'football',   name: '橄榄球冲锋尸', skin: '#6ee7b7', shirt: '#7c3aed', pants: '#f8fafc', hat: 'fbhelm',    prop: 'none',      hp: 220, spd: 62, scale: 1.2,  dmg: 44, xp: 24, behavior: 'armor',   minStage: 3 },
+      { key: 'bride',      name: '血色新娘尸',   skin: '#dcfce7', shirt: '#fdf2f8', pants: '#fbcfe8', hat: 'veil',      prop: 'none',      hp: 96,  spd: 66, scale: 0.98, dmg: 32, xp: 18, behavior: 'zigzag',  minStage: 3 },
+      { key: 'bodyguard',  name: '西装保镖尸',   skin: '#86efac', shirt: '#09090b', pants: '#18181b', hat: 'shades',    prop: 'none',      hp: 195, spd: 43, scale: 1.15, dmg: 36, xp: 20, behavior: 'heavy',   minStage: 3 },
+      { key: 'jiangshi',   name: '古墓道士尸',   skin: '#94a3b8', shirt: '#1e1b4b', pants: '#0f172a', hat: 'qinghat',   prop: 'talisman',  hp: 185, spd: 52, scale: 1.08, dmg: 38, xp: 22, behavior: 'hop',     minStage: 4 },
+      { key: 'merc',       name: '重装雇佣兵尸', skin: '#6ee7b7', shirt: '#3f6212', pants: '#1a2e05', hat: 'camohelm',  prop: 'shield',    hp: 280, spd: 32, scale: 1.2,  dmg: 46, xp: 26, behavior: 'shield',  minStage: 4 },
+      { key: 'gymbro',     name: '变异健身狂尸', skin: '#4ade80', shirt: '#0284c7', pants: '#1e293b', hat: 'mohawk',    prop: 'dumbbell',  hp: 340, spd: 35, scale: 1.32, dmg: 52, xp: 28, behavior: 'heavy',   minStage: 4 }
+    ];
+
+    const BOSS_CATALOG = [
+      { key: 'abyss_king',   name: '深渊尸王',   skin: '#e11d48', shirt: '#4c0519', pants: '#1f0510', hat: 'horns',    projColor: '#f43f5e', projCount: 3, desc: '发射三向猩红火球弹幕，召唤狂奔尸潮' },
+      { key: 'cyber_titan',  name: '机械泰坦尸', skin: '#64748b', shirt: '#0f172a', pants: '#1e293b', hat: 'cyber',    projColor: '#38bdf8', projCount: 4, desc: '发射四向高压等离子球，超高护甲' },
+      { key: 'plague_lord',  name: '瘟疫博士王', skin: '#84cc16', shirt: '#1a2e05', pants: '#0c1a03', hat: 'plague',   projColor: '#a3e635', projCount: 5, desc: '发射五向剧毒弹幕，持续召唤精英尸' },
+      { key: 'blood_shura',  name: '血月修罗王', skin: '#dc2626', shirt: '#27050c', pants: '#09090b', hat: 'samurai',  projColor: '#fbbf24', projCount: 5, desc: '高速发射金色月牙斩击波，终极压迫感' }
+    ];
+
+    // =========================================================================
+    // 3. 4 Playable Humanoid Heroes + 30 Stages + 3 Synergy Evolutions
+    // =========================================================================
+    const HEROES = [
+      {
+        id: 'raynor', name: '突击兵·雷诺', role: '均衡爆发', avatar: '🔫',
+        color: '#38bdf8', suit: '#1d4ed8', hair: '#92400e', headband: '#ef4444', free: true,
+        startSkill: 'spread', passiveText: '被动：自带散弹Lv.1，射速+12%',
+        ultName: '加特林狂暴', ultText: '大招：5秒射速翻倍+100%暴击', ultCd: 15
+      },
+      {
+        id: 'scarlet', name: '烈焰女神·绯红', role: '范围清潮', avatar: '🔥',
+        color: '#fb923c', suit: '#b91c1c', hair: '#f97316', headband: '#fde047', free: true,
+        startSkill: 'flame', passiveText: '被动：自带火焰Lv.1，灼烧+30%',
+        ultName: '天降火雨', ultText: '大招：8颗陨石轰炸全屏留火海', ultCd: 16
+      },
+      {
+        id: 'tesla', name: '雷霆工匠·特斯拉', role: '破甲控场', avatar: '⚡',
+        color: '#a855f7', suit: '#6d28d9', hair: '#e2e8f0', headband: '#38bdf8', free: true,
+        startSkill: 'lightning', passiveText: '被动：自带链雷Lv.1，对重装+25%',
+        ultName: '高压电磁网', ultText: '大招：全屏麻痹2.5秒+连锁电击', ultCd: 16
+      },
+      {
+        id: 'zero', name: '极寒特工·零度', role: 'SSR 隐藏战神', avatar: '❄️',
+        color: '#22d3ee', suit: '#0e7490', hair: '#f8fafc', headband: '#22d3ee', free: false,
+        startSkill: 'ice', extraSkill: 'pierce', bonusWallHp: 140,
+        passiveText: '被动：开局双技能(冰+穿甲)，墙血+140',
+        ultName: '绝对零度', ultText: '大招：冰封全屏4秒+清Boss弹幕', ultCd: 14
+      }
+    ];
+
+    const ZONE_NAMES = ['废弃高速', '感染地铁', '末日医院', '核电禁区', '血月大桥', '尸王母巢'];
+    function getZoneName(stage) { return ZONE_NAMES[Math.min(ZONE_NAMES.length - 1, Math.floor((stage - 1) / 5))]; }
+
+    const SYNERGIES = [
+      { id: 'inferno', name: '焚天散弹流', evolvedName: '烈焰地狱炮', icon: '🔥', color: '#fb923c', req: ['spread', 'flame', 'crit'], desc: '发射5发烈焰爆裂弹，命中炸出大范围火海！' },
+      { id: 'railgun', name: '雷霆穿透流', evolvedName: '电磁轨道炮', icon: '⚡', color: '#38bdf8', req: ['pierce', 'lightning', 'rapid'], desc: '极速穿透电磁弹+4目标跳跃电弧，专秒防暴与Boss！' },
+      { id: 'frost',   name: '极寒控场流', evolvedName: '绝对零度冰爆', icon: '❄️', color: '#67e8f9', req: ['ice', 'knockback', 'power'], desc: '深度冰冻+强力击退+碎冰AoE爆炸，死守防线！' },
+      { id: 'mecha',   name: '机甲空袭流', evolvedName: '星际航母矩阵', icon: '🤖', color: '#a855f7', req: ['drone', 'missile', 'orbital'], desc: '部署3架浮游僚机+高频追踪导弹+天基激光洗地！' },
+      { id: 'reaper',  name: '旋风收割流', evolvedName: '血月死神电锯', icon: '⚔️', color: '#f43f5e', req: ['saw', 'grenade', 'vamp'], desc: '巨型血月飞锯绞杀近身尸潮+永久集束榴弹+持续回血！' }
+    ];
+
+    const UPGRADE_POOL = [
+      { id: 'spread',    name: '散弹分裂', icon: '🔫', syn: 'inferno', desc: '正前方额外增加 +1 发扇形散弹', maxLv: 4 },
+      { id: 'flame',     name: '火焰灼烧', icon: '🔥', syn: 'inferno', desc: '子弹附带高温燃烧，每秒持续火伤', maxLv: 4 },
+      { id: 'crit',      name: '致命暴击', icon: '💥', syn: 'inferno', desc: '暴击率 +18%，暴击伤害提升至 230%', maxLv: 4 },
+      { id: 'pierce',    name: '穿甲弹头', icon: '🎯', syn: 'railgun', desc: '穿透 +1 只僵尸，对举盾/装甲尸增伤 +45%', maxLv: 4 },
+      { id: 'lightning', name: '连锁闪电', icon: '⚡', syn: 'railgun', desc: '命中触发跳跃电弧，电击周围多名僵尸', maxLv: 4 },
+      { id: 'rapid',     name: '射速狂飙', icon: '⏩', syn: 'railgun', desc: '武器射击频率提升 +24%', maxLv: 4 },
+      { id: 'ice',       name: '冰霜弹药', icon: '❄️', syn: 'frost',   desc: '命中冰冻减速僵尸 48%，大幅拖慢尸潮', maxLv: 4 },
+      { id: 'knockback', name: '重击击退', icon: '💨', syn: 'frost',   desc: '强力冲击波，将贴墙与自爆僵尸震退', maxLv: 4 },
+      { id: 'power',     name: '重型火力', icon: '💪', syn: 'frost',   desc: '基础子弹攻击力直接提升 +38%', maxLv: 5 },
+      { id: 'drone',     name: '浮游僚机', icon: '🛸', syn: 'mecha',   desc: '召唤自动僚机伴随主角发射激光辅助点射', maxLv: 4 },
+      { id: 'missile',   name: '追踪导弹', icon: '🚀', syn: 'mecha',   desc: '周期性发射自动索敌导弹，命中爆炸范围伤害', maxLv: 4 },
+      { id: 'orbital',   name: '轨道激光', icon: '☄️', syn: 'mecha',   desc: '在主角当前所在位置正前方轰出贯穿全屏的天基激光柱', maxLv: 4 },
+      { id: 'saw',       name: '巡逻飞轮', icon: '🌀', syn: 'reaper',  desc: '放出高速反弹的全场巡逻飞轮，满屏弹射绞杀僵尸', maxLv: 4 },
+      { id: 'grenade',   name: '爆裂榴弹', icon: '💣', syn: 'reaper',  desc: '子弹有概率触发集束爆破，炸伤周围一片尸潮', maxLv: 4 },
+      { id: 'vamp',      name: '嗜血续航', icon: '🩸', syn: 'reaper',  desc: '每击杀 6 只僵尸自动修复城墙，并提升移速', maxLv: 4 },
+      { id: 'repair',    name: '纳米修墙', icon: '🛡️', syn: null,      desc: '立即恢复 45% 城墙耐久，上限 +150', maxLv: 5 },
+      { id: 'cdr',       name: '极速充能', icon: '🔋', syn: null,      desc: '英雄专属大招冷却时间缩短 20%', maxLv: 4 },
+      { id: 'headshot',  name: '弱点狙击', icon: '🎖️', syn: null,      desc: '正面对射弱点爆头伤害额外暴涨 +35%', maxLv: 4 }
+    ];
+
+    // =========================================================================
+    // 4. Game State (Including Movable Hero Position & Controls!)
+    // =========================================================================
+    const state = {
+      selectedHeroId: 'raynor',
+      unlockedZero: false,
+      stage: 1,
+      maxStages: 30,
+      upgradesDone: 0,
+      maxUpgrades: 10,
+      xp: 0,
+      xpNeeded: 75,
+      combo: 0,
+      comboTimer: 0,
+      surgeTimer: 16,
+      surgeBannerTimer: 0,
+      lockedTargetId: null,
+      kills: 0,
+      wallHp: 600,
+      wallMaxHp: 600,
+      paused: true,
+      gameOver: false,
+      bossSpawned: false,
+      boss: null,
+      levels: {},
+      evolved: { inferno: false, railgun: false, frost: false, mecha: false, reaper: false },
+      currentChoices: [],
+      ultTimer: 0,
+      gatlingBuff: 0,
+      // Movable Humanoid Hero State!
+      playerX: 180,
+      playerVx: 0,
+      targetMoveX: null,
+      keys: { left: false, right: false },
+      heroHitFlash: 0,
+      // Entities
+      zombies: [],
+      bossProjectiles: [], // ONLY Bosses shoot these!
+      drops: [], // Supply drops hero can run to collect!
+      bullets: [],
+      gems: [],
+      particles: [],
+      casings: [],
+      lightnings: [],
+      aoeRings: [],
+      missiles: [],
+      orbitalBeams: [],
+      sawblades: [],
+      droneCd: 0.5,
+      missileCd: 1.8,
+      orbitalCd: 4.0,
+      vampKills: 0,
+      floatTexts: [],
+      // Timers
+      aimAngle: -Math.PI / 2,
+      fireCooldown: 0,
+      spawnCooldown: 0.4,
+      recoil: 0,
+      shake: 0,
+      muzzleFlash: 0,
+      wallFlash: 0,
+      screenFlash: 0,
+      decals: [],
+      animTime: 0,
+      adViews: 0,
+      revenue: 0
+    };
+
+    function getHero() { return HEROES.find(h => h.id === state.selectedHeroId) || HEROES[0]; }
+
+    const canvas = document.getElementById('battleCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 360, H = 520, WALL_Y = 428, PLAYER_Y = 468;
+
+    function resizeCanvas() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(260, Math.floor(r.width));
+      H = Math.max(300, Math.floor(r.height));
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      WALL_Y = H - 84;
+      PLAYER_Y = H - 46;
+      if (state.playerX < 28 || state.playerX > W - 28) state.playerX = W / 2;
+    }
+
+    // =========================================================================
+    // 5. Stats, Synergies & Hero Ultimate
+    // =========================================================================
+    function getStats() {
+      const hero = getHero();
+      const lv = (id) => state.levels[id] || 0;
+      const baseDmg = (32 + (state.stage - 1) * 9) * (1 + lv('power') * 0.38);
+      let fireRate = 2.6 * (1 + lv('rapid') * 0.24) * (hero.id === 'raynor' ? 1.12 : 1) * (state.evolved.railgun ? 1.25 : 1);
+      if (state.gatlingBuff > 0) fireRate *= 2.05;
+      const pellets = 1 + lv('spread') + (state.evolved.inferno ? 2 : 0);
+      const pierce = lv('pierce') + (state.evolved.railgun ? 2 : 0);
+      const critChance = state.gatlingBuff > 0 ? 1.0 : (0.08 + lv('crit') * 0.18 + (state.evolved.inferno ? 0.15 : 0));
+      const critMult = 1.85 + (lv('crit') > 0 ? 0.4 : 0);
+      return { baseDmg, fireRate, pellets, pierce, critChance, critMult, flameLv: lv('flame'), lightLv: lv('lightning'), iceLv: lv('ice'), kbLv: lv('knockback') };
+    }
+
+    function checkSynergies() {
+      for (const syn of SYNERGIES) {
+        if (!state.evolved[syn.id] && syn.req.every(id => (state.levels[id] || 0) >= 1)) {
+          state.evolved[syn.id] = true;
+          SFX.evolve();
+          state.shake = 10; state.screenFlash = 0.25;
+          spawnParticles(state.playerX, PLAYER_Y - 15, syn.color, 34);
+          spawnFloatText(state.playerX, PLAYER_Y - 48, `🌟 神器觉醒：${syn.evolvedName}！`, '#fde047', 16);
+          showToast(`🌟 精准搭配达成！觉醒【${syn.evolvedName}】！`);
+        }
+      }
+      renderSynergyStrip();
+    }
+
+    function castHeroUlt() {
+      if (state.paused || state.gameOver || state.ultTimer > 0) return;
+      const hero = getHero();
+      state.ultTimer = hero.ultCd * Math.pow(0.8, state.levels.cdr || 0);
+      SFX.ult();
+      state.shake = 10; state.screenFlash = 0.25;
+
+      if (hero.id === 'raynor') {
+        state.gatlingBuff = 5.0;
+        spawnParticles(state.playerX, PLAYER_Y, '#38bdf8', 28);
+        spawnFloatText(state.playerX, PLAYER_Y - 44, '🔫 加特林狂暴！射速翻倍+全暴击', '#7dd3fc', 14);
+      } else if (hero.id === 'scarlet') {
+        spawnFloatText(W / 2, H * 0.35, '☄️ 天降火雨！焚尽尸潮！', '#fb923c', 16);
+        for (let i = 0; i < 8; i++) {
+          const rx = 40 + Math.random() * (W - 80), ry = 55 + Math.random() * (WALL_Y - 105);
+          state.aoeRings.push({ x: rx, y: ry, r: 10, maxR: 80, color: '#fb923c', life: 0.55 });
+          spawnParticles(rx, ry, '#fb923c', 14);
+          for (const z of state.zombies) {
+            if (!z._dead && Math.hypot(z.x - rx, z.y - ry) < 90) {
+              damageZombie(z, 135 + state.stage * 55, true, '#fb923c');
+              z.burnTimer = 4; z.burnDmg = 30 + state.stage * 10;
+            }
+          }
+        }
+      } else if (hero.id === 'tesla') {
+        spawnFloatText(W / 2, H * 0.35, '⚡ 高压电磁网！全屏麻痹！', '#c084fc', 16);
+        state.aoeRings.push({ x: state.playerX, y: WALL_Y * 0.5, r: 20, maxR: W * 0.72, color: '#a855f7', life: 0.5 });
+        for (const z of state.zombies) {
+          if (!z._dead) {
+            z.stunTimer = 2.5;
+            state.lightnings.push({ x1: state.playerX, y1: PLAYER_Y - 10, x2: z.x, y2: z.y, life: 0.35 });
+            damageZombie(z, (115 + state.stage * 48) * (z.behavior === 'shield' ? 1.5 : 1), true, '#c084fc');
+          }
+        }
+      } else {
+        spawnFloatText(W / 2, H * 0.35, '❄️ 绝对零度！全屏冰封+清空Boss弹幕！', '#67e8f9', 15);
+        state.bossProjectiles = [];
+        state.aoeRings.push({ x: W / 2, y: WALL_Y * 0.5, r: 20, maxR: W * 0.75, color: '#22d3ee', life: 0.6 });
+        for (const z of state.zombies) {
+          if (!z._dead) {
+            z.stunTimer = 4.0; z.slowTimer = 6.0;
+            damageZombie(z, z.isBoss ? z.maxHp * 0.14 : (145 + state.stage * 60), true, '#67e8f9');
+          }
+        }
+      }
+      updateHUD();
+    }
+
+    // =========================================================================
+    // 6. HUD, Hero Lobby, 30-Stage Selector & 24-Zombie Codex
+    // =========================================================================
+    function updateHUD() {
+      const hero = getHero();
+      document.getElementById('stagePill').textContent = `第${state.stage}关·${getZoneName(state.stage)} ▾`;
+      document.getElementById('upgPill').textContent = `升级 ${state.upgradesDone}/${state.maxUpgrades}`;
+      document.getElementById('killCount').textContent = `击杀 ${state.kills}`;
+      document.getElementById('hudRev').textContent = '¥' + state.revenue.toFixed(2);
+      document.getElementById('heroHudLabel').textContent = `${hero.avatar} ${hero.name} · 城墙耐久`;
+
+      const xpPct = state.upgradesDone >= state.maxUpgrades ? 100 : Math.min(100, (state.xp / state.xpNeeded) * 100);
+      document.getElementById('xpFill').style.width = xpPct + '%';
+      document.getElementById('xpLabel').textContent = state.upgradesDone >= state.maxUpgrades
+        ? '👑 10/10 满级！左右走位躲避 Boss 弹幕并集火击杀！'
+        : `第 ${state.upgradesDone + 1}/10 次升级：${Math.floor(state.xp)}/${state.xpNeeded} XP`;
+
+      const dotsEl = document.getElementById('tenDots');
+      if (dotsEl.children.length !== 10) {
+        dotsEl.innerHTML = '';
+        for (let i = 0; i < 10; i++) {
+          const d = document.createElement('div');
+          d.className = 'ten-dot' + (i === 9 ? ' boss' : '');
+          dotsEl.appendChild(d);
+        }
+      }
+      for (let i = 0; i < 10; i++) dotsEl.children[i].classList.toggle('done', i < state.upgradesDone);
+
+      const wPct = Math.max(0, (state.wallHp / state.wallMaxHp) * 100);
+      document.getElementById('wallFill').style.width = wPct + '%';
+      document.getElementById('wallFill').style.background = wPct < 35
+        ? 'linear-gradient(90deg, #ef4444, #f97316)' : 'linear-gradient(90deg, #10b981, #34d399)';
+      document.getElementById('wallHpText').textContent = `${Math.ceil(state.wallHp)} / ${state.wallMaxHp}`;
+
+      const ultBtn = document.getElementById('btnUlt');
+      document.getElementById('ultLabel').textContent = `${hero.avatar} ${hero.ultName}`;
+      if (state.ultTimer > 0) {
+        ultBtn.classList.add('cooling');
+        document.getElementById('ultCd').textContent = `冷却 ${Math.ceil(state.ultTimer)}s`;
+      } else {
+        ultBtn.classList.remove('cooling');
+        document.getElementById('ultCd').textContent = '点击释放！';
+      }
+
+      const bossBar = document.getElementById('bossBar');
+      if (state.boss && state.boss.hp > 0) {
+        bossBar.classList.remove('hidden');
+        document.getElementById('bossName').textContent = `👑 第 ${state.stage} 关 · ${state.boss.name} BOSS`;
+        document.getElementById('bossHpText').textContent = `${Math.ceil(state.boss.hp)} / ${state.boss.maxHp}`;
+        document.getElementById('bossFill').style.width = Math.max(0, (state.boss.hp / state.boss.maxHp) * 100) + '%';
+      } else {
+        bossBar.classList.add('hidden');
+      }
+    }
+
+    function renderSynergyStrip() {
+      const strip = document.getElementById('synStrip');
+      strip.innerHTML = '';
+      SYNERGIES.forEach(syn => {
+        const count = syn.req.filter(id => (state.levels[id] || 0) >= 1).length;
+        const ev = state.evolved[syn.id];
+        const chip = document.createElement('div');
+        chip.className = 'syn-chip' + (ev ? ' evolved' : '');
+        chip.innerHTML = `<span>${syn.icon}</span><span>${ev ? '觉醒' : count + '/3'}</span>`;
+        chip.title = `${syn.name} → ${syn.evolvedName}`;
+        strip.appendChild(chip);
+      });
+    }
+
+    function renderHeroLobby() {
+      const grid = document.getElementById('heroGrid');
+      grid.innerHTML = '';
+      HEROES.forEach(h => {
+        const unlocked = h.free || state.unlockedZero;
+        const sel = state.selectedHeroId === h.id;
+        const card = document.createElement('button');
+        card.className = `hero-card btn-press ${sel ? 'selected' : ''} ${!unlocked ? 'ssr-locked' : ''}`;
+        card.innerHTML = `
+          <span class="hero-tag" style="background:${unlocked ? 'rgba(56,189,248,0.2)' : 'rgba(251,191,36,0.22)'};color:${unlocked ? '#7dd3fc' : '#fde047'};">
+            ${sel ? '✓ 已选' : unlocked ? '免费' : '📺 试用'}
+          </span>
+          <div class="hero-top">
+            <span class="hero-ava">${h.avatar}</span>
+            <div>
+              <div class="hero-name">${h.name}</div>
+              <div class="hero-role">${h.role}</div>
+            </div>
+          </div>
+          <div class="hero-skill">${h.passiveText}</div>
+          <div class="hero-ult">${h.ultText}</div>
+        `;
+        card.addEventListener('click', () => {
+          if (!unlocked) {
+            document.getElementById('heroModal').classList.add('hidden');
+            playAd('免费解锁 SSR 极寒特工·零度', () => {
+              state.unlockedZero = true; state.selectedHeroId = h.id;
+              renderHeroLobby();
+              document.getElementById('heroModal').classList.remove('hidden');
+              showToast('❄️ SSR 英雄【极寒特工·零度】已解锁！');
+            });
+            return;
+          }
+          state.selectedHeroId = h.id;
+          renderHeroLobby();
+        });
+        grid.appendChild(card);
+      });
+      document.getElementById('btnStartBattle').textContent = `🚀 立即出战第 ${state.stage} 关`;
+    }
+
+    function renderStageSelector() {
+      const grid = document.getElementById('stageGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= state.maxStages; i++) {
+        const btn = document.createElement('button');
+        btn.className = `stage-cell btn-press ${i === state.stage ? 'cur' : ''} ${i >= 3 ? 'hard' : ''}`;
+        const tag = i === 1 ? '热身' : i === 3 ? '魔鬼起' : i % 5 === 0 ? '大Boss' : getZoneName(i).slice(0, 2);
+        btn.innerHTML = `<span>${i}</span><small>${tag}</small>`;
+        btn.addEventListener('click', () => {
+          document.getElementById('stageModal').classList.add('hidden');
+          document.getElementById('heroModal').classList.add('hidden');
+          startStage(i, true);
+          showToast(`🗺️ 已进入第 ${i} 关 · ${getZoneName(i)}`);
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    // =========================================================================
+    // 7. 3-Choice Upgrade Modal
+    // =========================================================================
+    function rollThreeChoices() {
+      const eligible = UPGRADE_POOL.filter(u => (state.levels[u.id] || 0) < u.maxLv);
+      const picked = eligible.slice().sort(() => Math.random() - 0.5).slice(0, 3).map(u => ({ ...u, isDouble: false }));
+      // ~32% chance (guaranteed on upgrade 4) for one card to burst as a Golden ×2 Double-Effect Card!
+      if (picked.length > 0 && (state.upgradesDone === 3 || Math.random() < 0.32)) {
+        const idx = Math.floor(Math.random() * picked.length);
+        picked[idx].isDouble = true;
+      }
+      return picked;
+    }
+
+    function openUpgradeModal() {
+      state.paused = true;
+      state.currentChoices = rollThreeChoices();
+      document.getElementById('modalUpgIdx').textContent = String(state.upgradesDone + 1);
+      document.getElementById('upgTip').textContent = state.stage >= 3
+        ? '⚠️ 第 3 关起尸潮极猛！关键波次建议用「🔥 三张全都要」拉满火力！'
+        : '精准凑齐同流派 3 件核心装备，立刻觉醒【神器进化】！';
+      renderChoiceCards();
+      document.getElementById('upgradeModal').classList.remove('hidden');
+      SFX.levelUp();
+    }
+
+    function renderChoiceCards() {
+      const list = document.getElementById('choicesList');
+      list.innerHTML = '';
+      state.currentChoices.forEach(card => {
+        const curLv = state.levels[card.id] || 0;
+        const syn = SYNERGIES.find(s => s.id === card.syn);
+        let synTag = '', isHot = false;
+        if (syn) {
+          const owned = syn.req.filter(id => (state.levels[id] || 0) >= 1).length;
+          if (!state.evolved[syn.id] && curLv === 0) {
+            if (owned === 2) { synTag = `<span class="choice-syn-tag">✨ 选它立刻觉醒【${syn.evolvedName}】！</span>`; isHot = true; }
+            else synTag = `<span class="choice-syn-tag" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">${syn.icon} ${syn.name} (${owned}/3)</span>`;
+          } else if (state.evolved[syn.id]) {
+            synTag = `<span class="choice-syn-tag" style="background:rgba(52,211,153,0.18);color:#6ee7b7;">${syn.icon} 强化已觉醒神器</span>`;
+          }
+        }
+        const gainLv = card.isDouble ? 2 : 1;
+        const nextLv = curLv + gainLv;
+        const doubleTag = card.isDouble
+          ? `<span class="choice-syn-tag" style="background:linear-gradient(90deg,#f59e0b,#ec4899);color:#ffffff;">🌟 欧皇爆发 · ×2 翻倍效果（一次连升2级！）</span>`
+          : '';
+        const btn = document.createElement('button');
+        btn.className = 'choice-card btn-press' + (card.isDouble ? ' double-card' : isHot ? ' synergy-hot' : '');
+        btn.innerHTML = `
+          <div class="choice-icon">${card.icon}</div>
+          <div class="choice-body">
+            <div class="choice-head">
+              <span class="choice-name">${card.isDouble ? '【×2翻倍】' : ''}${card.name}</span>
+              <span class="choice-lv" style="${card.isDouble ? 'background:rgba(250,204,21,0.3);color:#fef08a;' : ''}">Lv.${curLv} → Lv.${nextLv}</span>
+            </div>
+            <div class="choice-desc">${card.desc}${card.isDouble ? '（本次效果直接翻倍！）' : ''}</div>
+            ${doubleTag}${synTag}
+          </div>
+        `;
+        btn.addEventListener('click', () => applyUpgrades([card]));
+        list.appendChild(btn);
+      });
+    }
+
+    function applyUpgrades(cards) {
+      let pickedDouble = false;
+      cards.forEach(c => {
+        const inc = c.isDouble ? 2 : 1;
+        if (c.isDouble) pickedDouble = true;
+        state.levels[c.id] = (state.levels[c.id] || 0) + inc;
+        if (c.id === 'repair') {
+          state.wallMaxHp += 150 * inc;
+          state.wallHp = Math.min(state.wallMaxHp, state.wallHp + state.wallMaxHp * (0.45 * inc));
+        }
+      });
+      if (pickedDouble) {
+        SFX.evolve();
+        state.screenFlash = 0.28;
+        spawnFloatText(state.playerX, PLAYER_Y - 54, '🌟 ×2 翻倍神卡生效！', '#fde047', 16);
+      }
+      state.upgradesDone++;
+      state.xp = Math.max(0, state.xp - state.xpNeeded);
+      state.xpNeeded = Math.round(75 + state.upgradesDone * 44 + (state.stage - 1) * 26);
+
+      document.getElementById('upgradeModal').classList.add('hidden');
+      checkSynergies();
+      updateHUD();
+      state.paused = false;
+
+      if (state.upgradesDone >= state.maxUpgrades && !state.bossSpawned) {
+        spawnBoss();
+      }
+    }
+
+    // =========================================================================
+    // 8. Spawning 20 Regular/Elite Zombies + 4 Giant Bosses
+    // =========================================================================
+    function spawnZombie(forcedKey) {
+      const progress = state.upgradesDone / state.maxUpgrades;
+      const stagePower = state.stage === 1 ? 0.62
+        : state.stage === 2 ? 1.0
+        : (1.55 + (state.stage - 3) * 0.55);
+
+      // Unlock more zombie varieties as upgrades & stages progress (all 20 appear!)
+      const maxTierStage = Math.min(4, state.stage + (state.upgradesDone >= 4 ? 1 : 0));
+      const pool = ZOMBIE_CATALOG.filter(z => z.minStage <= maxTierStage);
+      const tpl = forcedKey
+        ? (ZOMBIE_CATALOG.find(z => z.key === forcedKey) || pool[0])
+        : pool[Math.floor(Math.random() * pool.length)];
+
+      // Every upgrade level visibly raises zombie HP, speed & attack to match your stronger weapon!
+      const lvHpScale = 1 + state.upgradesDone * 0.26;
+      const lvSpdScale = 1 + state.upgradesDone * 0.032;
+      const lvDmgScale = 1 + state.upgradesDone * 0.08;
+      const hp = tpl.hp * 1.35 * lvHpScale * stagePower;
+      state.zombies.push({
+        id: Math.random(),
+        isBoss: false,
+        ...tpl,
+        x: 30 + Math.random() * (W - 60),
+        y: -30,
+        hp, maxHp: hp,
+        speed: tpl.spd * lvSpdScale * (1 + Math.min(0.42, (state.stage - 1) * 0.035)) + Math.random() * 5,
+        radius: Math.round(16 * tpl.scale),
+        dmg: Math.round(tpl.dmg * lvDmgScale * (1 + (state.stage - 1) * 0.2)),
+        burnTimer: 0, burnDmg: 0, slowTimer: 0, stunTimer: 0, hitFlash: 0,
+        atkCd: 0.3, phase: Math.random() * 6.28
+      });
+    }
+
+    function spawnBoss() {
+      state.bossSpawned = true;
+      SFX.bossWarn();
+      state.shake = 12;
+      const bossIdx = state.stage <= 5 ? 0 : state.stage <= 10 ? 1 : state.stage <= 20 ? 2 : 3;
+      const bTpl = BOSS_CATALOG[bossIdx];
+      showToast(`👑 第 ${state.stage} 关大Boss【${bTpl.name}】降临！注意左右走位躲弹幕！`);
+
+      const stagePower = state.stage <= 2 ? (1 + (state.stage - 1) * 0.65) : (2.2 + (state.stage - 2) * 0.92);
+      const hp = Math.round(4200 * stagePower);
+      const boss = {
+        id: 'boss', isBoss: true,
+        ...bTpl,
+        behavior: 'boss',
+        x: W / 2, y: -56,
+        hp, maxHp: hp,
+        speed: 20 + Math.min(12, state.stage * 0.5),
+        scale: 2.15,
+        radius: 38,
+        dmg: Math.round(75 * (1 + (state.stage - 1) * 0.22)),
+        xp: 0,
+        burnTimer: 0, burnDmg: 0, slowTimer: 0, stunTimer: 0, hitFlash: 0,
+        atkCd: 0.6, shootCd: 2.8, summonCd: 4.8, phase: 0
+      };
+      state.boss = boss;
+      state.zombies.push(boss);
+      updateHUD();
+    }
+
+    // =========================================================================
+    // 9. Combat Engine (With Player Movement, Supply Drops & Boss Projectiles)
+    // =========================================================================
+    function spawnParticles(x, y, color, count = 8) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2, s = 1.4 + Math.random() * 4.2;
+        state.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2 + Math.random() * 3, color, life: 1 });
+      }
+    }
+    function spawnFloatText(x, y, text, color, size = 12) {
+      state.floatTexts.push({ x, y, text, color, size, life: 1 });
+    }
+
+    function fireWeapon() {
+      const stats = getStats();
+      const hero = getHero();
+      // STRICT straight-ahead vertical shooting! Player must move left/right to aim!
+      const baseAng = -Math.PI / 2;
+      state.aimAngle = baseAng;
+      state.recoil = 5.5;
+      state.muzzleFlash = 0.07;
+      SFX.shoot(state.evolved.inferno || state.evolved.railgun || state.evolved.frost);
+
+      state.casings.push({
+        x: state.playerX + 8, y: PLAYER_Y - 14,
+        vx: (Math.random() > 0.5 ? 1 : -1) * (38 + Math.random() * 35),
+        vy: -50 - Math.random() * 25, life: 0.65
+      });
+
+      const n = stats.pellets;
+      const spreadStep = n > 1 ? Math.min(0.14, 0.72 / (n - 1)) : 0;
+
+      for (let i = 0; i < n; i++) {
+        const ang = baseAng + (i - (n - 1) / 2) * spreadStep;
+        const speed = state.evolved.railgun ? 670 : 520;
+        let color = hero.color;
+        if (state.evolved.inferno) color = '#fb923c';
+        else if (state.evolved.railgun) color = '#38bdf8';
+        else if (state.evolved.frost) color = '#67e8f9';
+
+        state.bullets.push({
+          x: state.playerX + Math.cos(ang) * 20,
+          y: (PLAYER_Y - 12) + Math.sin(ang) * 20,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed,
+          dmg: stats.baseDmg,
+          pierceLeft: stats.pierce,
+          hitIds: new Set(),
+          color, stats
+        });
+      }
+    }
+
+    function damageWall(amount, hitX, label) {
+      state.wallHp = Math.max(0, state.wallHp - amount);
+      if (state.combo > 0) {
+        state.combo = 0;
+        document.getElementById('comboBadge').classList.add('hidden');
+      }
+      state.wallFlash = 0.22;
+      state.shake = Math.max(state.shake, amount > 60 ? 11 : 5);
+      SFX.wallHit();
+      spawnParticles(hitX, WALL_Y, '#f43f5e', amount > 60 ? 20 : 6);
+      spawnFloatText(hitX, WALL_Y - 14, label || `-${Math.round(amount)} 耐久`, '#fb7185', amount > 60 ? 14 : 12);
+      updateHUD();
+      if (state.wallHp <= 0) showEndModal(false);
+    }
+
+    function damageZombie(z, amount, isCrit, color = '#ffffff') {
+      if (z._dead) return;
+      z.hp -= amount;
+      z.hitFlash = 0.09;
+      spawnFloatText(
+        z.x + (Math.random() - 0.5) * 14, z.y - z.radius - 8,
+        isCrit ? `💥${Math.round(amount)}` : String(Math.round(amount)),
+        isCrit ? '#fde047' : color, isCrit ? 14 : 11
+      );
+      if (z.hp <= 0) killZombie(z);
+    }
+
+    function killZombie(z) {
+      if (z._dead) return;
+      z._dead = true;
+      state.kills++;
+      state.combo++;
+      state.comboTimer = 4.2;
+      const cb = document.getElementById('comboBadge');
+      if (state.combo >= 3) {
+        const pct = Math.min(60, Math.round(state.combo * 1.5));
+        cb.textContent = `🔥 ${state.combo} 连杀 · 伤害+${pct}%`;
+        cb.classList.remove('hidden');
+      }
+      spawnParticles(z.x, z.y, z.isBoss ? '#f43f5e' : z.behavior === 'bomber' ? '#fb923c' : '#4ade80', z.isBoss ? 48 : 12);
+      state.decals.push({ x: z.x, y: z.y + 10, r: z.isBoss ? 34 : 11, color: z.slowTimer > 0 ? 'rgba(56,189,248,0.28)' : z.burnTimer > 0 ? 'rgba(249,115,22,0.28)' : 'rgba(22,163,74,0.24)', life: 5.5 });
+      if (state.decals.length > 26) state.decals.shift();
+
+      // Chance to drop a collectible supply crate that falls to the player's defense line!
+      if (!z.isBoss && Math.random() < 0.055) {
+        state.drops.push({
+          x: Math.max(30, Math.min(W - 30, z.x)),
+          y: z.y,
+          kind: Math.random() < 0.55 ? 'heal' : 'fury'
+        });
+      }
+
+      if (z.behavior === 'bomber' && z.y + z.radius < WALL_Y - 8) {
+        SFX.boom();
+        state.aoeRings.push({ x: z.x, y: z.y, r: 8, maxR: 76, color: '#fb923c', life: 0.42 });
+        for (const oz of state.zombies) {
+          if (!oz._dead && oz !== z && Math.hypot(oz.x - z.x, oz.y - z.y) < 78) damageZombie(oz, 95 * state.stage, false, '#fb923c');
+        }
+      }
+
+      if (state.evolved.frost && z.slowTimer > 0) {
+        state.aoeRings.push({ x: z.x, y: z.y, r: 6, maxR: 68, color: '#67e8f9', life: 0.35 });
+        for (const oz of state.zombies) {
+          if (!oz._dead && oz !== z && Math.hypot(oz.x - z.x, oz.y - z.y) < 72) {
+            damageZombie(oz, 55 * state.stage, false, '#67e8f9');
+            oz.slowTimer = 2.5;
+          }
+        }
+      }
+
+      if (z.isBoss) {
+        SFX.evolve();
+        state.boss = null;
+        state.bossProjectiles = [];
+        showEndModal(true);
+        return;
+      }
+
+      // Vampiric Wall Heal skill
+      const vampLv = state.levels.vamp || 0;
+      if (vampLv > 0) {
+        state.vampKills++;
+        if (state.vampKills >= (state.evolved.reaper ? 4 : 6)) {
+          state.vampKills = 0;
+          const heal = Math.round(16 + vampLv * 12);
+          state.wallHp = Math.min(state.wallMaxHp, state.wallHp + heal);
+          spawnFloatText(state.playerX, PLAYER_Y - 30, `🩸 吸血 +${heal}`, '#f43f5e', 11);
+        }
+      }
+
+      // Instant XP award (ZERO flying gems that could look like zombie bullets!)
+      if (state.upgradesDone < state.maxUpgrades) {
+        state.xp += z.xp;
+        if (state.xp >= state.xpNeeded) {
+          updateHUD();
+          openUpgradeModal();
+          return;
+        }
+      }
+      updateHUD();
+    }
+
+    function update(dt) {
+      state.animTime += dt;
+      if (state.paused || state.gameOver) return;
+
+      // Move Humanoid Hero Left/Right smoothly!
+      const moveSpeed = 290 * (1 + (state.levels.vamp || 0) * 0.08);
+      let vx = 0;
+      if (state.keys.left) vx -= moveSpeed;
+      if (state.keys.right) vx += moveSpeed;
+      if (state.targetMoveX !== null && vx === 0) {
+        const diff = state.targetMoveX - state.playerX;
+        if (Math.abs(diff) > 3) vx = Math.sign(diff) * Math.min(moveSpeed * 1.15, Math.abs(diff) * 10);
+      }
+      state.playerVx = vx;
+      state.playerX = Math.max(28, Math.min(W - 28, state.playerX + vx * dt));
+
+      if (state.recoil > 0) state.recoil = Math.max(0, state.recoil - dt * 38);
+      if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 30);
+      if (state.muzzleFlash > 0) state.muzzleFlash = Math.max(0, state.muzzleFlash - dt);
+      if (state.wallFlash > 0) state.wallFlash = Math.max(0, state.wallFlash - dt);
+      if (state.screenFlash > 0) state.screenFlash = Math.max(0, state.screenFlash - dt * 1.4);
+      if (Math.abs(state.playerVx) > 80 && Math.random() < 0.35) {
+        state.particles.push({ x: state.playerX + (Math.random() - 0.5) * 10, y: PLAYER_Y + 15, vx: -state.playerVx * 0.08, vy: -8, r: 2.5, color: 'rgba(148,163,184,0.55)', life: 0.45 });
+      }
+      for (let i = state.decals.length - 1; i >= 0; i--) {
+        state.decals[i].life -= dt;
+        if (state.decals[i].life <= 0) state.decals.splice(i, 1);
+      }
+      if (!state.boss) state.bossProjectiles = [];
+      if (state.heroHitFlash > 0) state.heroHitFlash = Math.max(0, state.heroHitFlash - dt);
+      if (state.gatlingBuff > 0) state.gatlingBuff = Math.max(0, state.gatlingBuff - dt);
+      if (state.ultTimer > 0) { state.ultTimer = Math.max(0, state.ultTimer - dt); updateHUD(); }
+
+      // Tension-Release Wave Surge Timer (Gentle on Stage 1, Intense on Stage 3+!)
+      state.surgeTimer -= dt;
+      if (state.surgeTimer <= 0 && !state.bossSpawned) {
+        state.surgeTimer = Math.max(14, 22 - state.stage * 0.4);
+        state.surgeBannerTimer = 3.0;
+        const surgeCount = state.stage === 1 ? 3 : Math.min(9, 4 + Math.floor(state.upgradesDone / 2) + Math.floor(state.stage / 2));
+        for (let k = 0; k < surgeCount; k++) spawnZombie();
+        SFX.bossWarn();
+        state.shake = 5;
+      }
+      if (state.surgeBannerTimer > 0) {
+        state.surgeBannerTimer -= dt;
+        document.getElementById('surgeBanner').classList.toggle('hidden', state.surgeBannerTimer <= 0);
+      }
+
+      // Combo decay
+      if (state.combo > 0) {
+        state.comboTimer -= dt;
+        if (state.comboTimer <= 0) {
+          state.combo = 0;
+          document.getElementById('comboBadge').classList.add('hidden');
+        }
+      }
+
+      // Steady menacing zombie waves
+      state.spawnCooldown -= dt;
+      const maxPop = Math.min(55, 28 + state.stage * 3);
+      if (state.spawnCooldown <= 0 && state.zombies.length < maxPop) {
+        const batch = state.stage === 1 ? 1 : state.stage === 2 ? (Math.random() < 0.35 ? 2 : 1) : (Math.random() < 0.55 ? 3 : 2);
+        for (let k = 0; k < batch; k++) spawnZombie();
+        const baseInterval = state.stage === 1 ? 1.18 : state.stage === 2 ? 0.94 : Math.max(0.36, 0.78 - (state.stage - 2) * 0.04);
+        state.spawnCooldown = Math.max(0.3, baseInterval - state.upgradesDone * 0.028);
+      }
+
+      // Auto-fire weapon
+      const stats = getStats();
+      state.fireCooldown -= dt;
+      if (state.fireCooldown <= 0) {
+        fireWeapon();
+        state.fireCooldown = 1 / stats.fireRate;
+      }
+
+      // Autonomous Floating Drones (浮游僚机)
+      const droneLv = state.levels.drone || 0;
+      if (droneLv > 0 && state.zombies.length > 0) {
+        state.droneCd -= dt;
+        if (state.droneCd <= 0) {
+          state.droneCd = state.evolved.mecha ? 0.35 : Math.max(0.45, 1.0 - droneLv * 0.14);
+          const droneCount = state.evolved.mecha ? 3 : Math.min(2, droneLv);
+          for (let d = 0; d < droneCount; d++) {
+            const dx = state.playerX + (d === 0 ? -36 : d === 1 ? 36 : 0);
+            const dy = PLAYER_Y - (d === 2 ? 34 : 18);
+            const t = state.zombies[Math.floor(Math.random() * state.zombies.length)];
+            if (t && !t._dead) {
+              state.lightnings.push({ x1: dx, y1: dy, x2: t.x, y2: t.y, life: 0.12 });
+              damageZombie(t, stats.baseDmg * (0.7 + droneLv * 0.2), false, '#c084fc');
+            }
+          }
+        }
+      }
+
+      // Homing Missiles (追踪导弹)
+      const misLv = state.levels.missile || 0;
+      if (misLv > 0 && state.zombies.length > 0) {
+        state.missileCd -= dt;
+        if (state.missileCd <= 0) {
+          state.missileCd = state.evolved.mecha ? 0.95 : Math.max(1.2, 2.6 - misLv * 0.32);
+          state.missiles.push({ x: state.playerX, y: PLAYER_Y - 22, vx: (Math.random() - 0.5) * 90, vy: -220, dmg: stats.baseDmg * (1.8 + misLv * 0.45) });
+        }
+      }
+      for (let i = state.missiles.length - 1; i >= 0; i--) {
+        const m = state.missiles[i];
+        let tgt = state.zombies.find(z => !z._dead && z.y > 0);
+        if (tgt) {
+          const ang = Math.atan2(tgt.y - m.y, tgt.x - m.x);
+          m.vx += Math.cos(ang) * 950 * dt; m.vy += Math.sin(ang) * 950 * dt;
+          const sp = Math.hypot(m.vx, m.vy) || 1;
+          if (sp > 420) { m.vx = (m.vx / sp) * 420; m.vy = (m.vy / sp) * 420; }
+        }
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        spawnParticles(m.x, m.y, '#fb923c', 1);
+        let hit = false;
+        for (const z of state.zombies) {
+          if (!z._dead && Math.hypot(z.x - m.x, z.y - m.y) < z.radius + 12) {
+            hit = true;
+            SFX.boom();
+            state.aoeRings.push({ x: m.x, y: m.y, r: 8, maxR: 70, color: '#a855f7', life: 0.32 });
+            for (const oz of state.zombies) {
+              if (!oz._dead && Math.hypot(oz.x - m.x, oz.y - m.y) < 72) damageZombie(oz, m.dmg, true, '#c084fc');
+            }
+            break;
+          }
+        }
+        if (hit || m.y < -40 || m.y > H + 40) state.missiles.splice(i, 1);
+      }
+
+      // Orbital Sky-Laser (轨道激光)
+      const orbLv = state.levels.orbital || 0;
+      if (orbLv > 0 && state.zombies.length > 0) {
+        state.orbitalCd -= dt;
+        if (state.orbitalCd <= 0) {
+          state.orbitalCd = state.evolved.mecha ? 2.6 : Math.max(3.2, 5.8 - orbLv * 0.65);
+          // Fires straight ahead from wherever the player currently stands!
+          const bx = state.playerX;
+          state.orbitalBeams.push({ x: bx, life: 0.5, width: state.evolved.mecha ? 38 : 22 + orbLv * 4 });
+          SFX.zap();
+          state.shake = Math.max(state.shake, 5);
+          spawnParticles(bx, PLAYER_Y - 24, '#38bdf8', 10);
+          for (const z of state.zombies) {
+            if (!z._dead && Math.abs(z.x - bx) < 32 + orbLv * 5) {
+              damageZombie(z, stats.baseDmg * (2.4 + orbLv * 0.65), true, '#38bdf8');
+            }
+          }
+        }
+      }
+      for (let i = state.orbitalBeams.length - 1; i >= 0; i--) {
+        state.orbitalBeams[i].life -= dt;
+        if (state.orbitalBeams[i].life <= 0) state.orbitalBeams.splice(i, 1);
+      }
+
+      // Full-Arena Bouncing Patrol Sawblades (全场高速反弹巡逻飞轮!)
+      const sawLv = state.levels.saw || 0;
+      if (sawLv > 0) {
+        const targetCount = state.evolved.reaper ? Math.min(5, sawLv + 2) : Math.min(4, sawLv);
+        while (state.sawblades.length < targetCount) {
+          const ang = -Math.PI * (0.2 + Math.random() * 0.6);
+          const spd = 250 + Math.random() * 65;
+          state.sawblades.push({
+            x: state.playerX, y: WALL_Y - 30,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd
+          });
+        }
+        const sawR = state.evolved.reaper ? 21 : 13 + Math.min(6, sawLv * 1.5);
+        for (const sb of state.sawblades) {
+          sb.x += sb.vx * dt;
+          sb.y += sb.vy * dt;
+          if (sb.x < sawR) { sb.x = sawR; sb.vx = Math.abs(sb.vx); }
+          if (sb.x > W - sawR) { sb.x = W - sawR; sb.vx = -Math.abs(sb.vx); }
+          if (sb.y < sawR + 12) { sb.y = sawR + 12; sb.vy = Math.abs(sb.vy); }
+          if (sb.y > WALL_Y - sawR) { sb.y = WALL_Y - sawR; sb.vy = -Math.abs(sb.vy); }
+          for (const z of state.zombies) {
+            if (!z._dead && Math.hypot(z.x - sb.x, z.y - sb.y) < z.radius + sawR) {
+              z.hp -= stats.baseDmg * (2.1 + sawLv * 0.55) * dt;
+              z.hitFlash = 0.05;
+              if (Math.random() < 0.25) spawnParticles(z.x, z.y, '#f43f5e', 2);
+              if (z.hp <= 0) killZombie(z);
+            }
+          }
+        }
+      }
+
+      // Player Bullets
+      const hero = getHero();
+      for (let i = state.bullets.length - 1; i >= 0; i--) {
+        const b = state.bullets[i];
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.x < -20 || b.x > W + 20 || b.y < -30 || b.y > H + 20) { state.bullets.splice(i, 1); continue; }
+
+        for (const z of state.zombies) {
+          if (z._dead || b.hitIds.has(z.id)) continue;
+          if (Math.hypot(b.x - z.x, b.y - z.y) <= z.radius + 7) {
+            b.hitIds.add(z.id);
+            const aligned = Math.abs(z.x - state.playerX) < 36;
+            const comboMult = 1 + Math.min(0.6, state.combo * 0.015);
+            const isCrit = Math.random() < (b.stats.critChance + (aligned ? 0.25 : 0));
+            const hsBonus = aligned ? (1.2 + (state.levels.headshot || 0) * 0.35) : 1;
+            let dmg = b.dmg * comboMult * hsBonus * (isCrit ? b.stats.critMult : 1);
+            if (z.behavior === 'shield' || z.behavior === 'armor') {
+              dmg *= b.stats.pierce > 0 ? 1.45 : (z.behavior === 'shield' ? 0.65 : 0.85);
+              if (hero.id === 'tesla') dmg *= 1.25;
+            }
+            SFX.hit(isCrit);
+            damageZombie(z, dmg, isCrit, b.color);
+            spawnParticles(b.x, b.y, z.behavior === 'shield' ? '#e2e8f0' : b.color, 4);
+
+            if (b.stats.flameLv > 0 && z.behavior !== 'fireres') {
+              z.burnTimer = 2.8;
+              z.burnDmg = (14 + b.stats.flameLv * 10) * (hero.id === 'scarlet' ? 1.3 : 1) * (state.evolved.inferno ? 1.85 : 1);
+              if (state.evolved.inferno) {
+                state.aoeRings.push({ x: z.x, y: z.y, r: 5, maxR: 56, color: '#fb923c', life: 0.25 });
+                for (const oz of state.zombies) {
+                  if (!oz._dead && oz !== z && Math.hypot(oz.x - z.x, oz.y - z.y) < 58) damageZombie(oz, dmg * 0.45, false, '#fb923c');
+                }
+              }
+            }
+            if (b.stats.iceLv > 0) z.slowTimer = Math.max(z.slowTimer, 1.9 + b.stats.iceLv * 0.45);
+            if (b.stats.kbLv > 0 && !z.isBoss) z.y -= (9 + b.stats.kbLv * 5) * (state.evolved.frost ? 1.5 : 1);
+
+            if (b.stats.lightLv > 0 && (state.evolved.railgun || Math.random() < 0.48 + b.stats.lightLv * 0.12)) {
+              const jumps = state.evolved.railgun ? 4 : 1 + b.stats.lightLv;
+              let prev = z; const visited = new Set([z.id]);
+              SFX.zap();
+              for (let j = 0; j < jumps; j++) {
+                let next = null, bestD = 128;
+                for (const cand of state.zombies) {
+                  if (!cand._dead && !visited.has(cand.id)) {
+                    const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                    if (d < bestD) { bestD = d; next = cand; }
+                  }
+                }
+                if (!next) break;
+                visited.add(next.id);
+                state.lightnings.push({ x1: prev.x, y1: prev.y, x2: next.x, y2: next.y, life: 0.16 });
+                damageZombie(next, dmg * 0.65, false, '#38bdf8');
+                prev = next;
+              }
+            }
+
+            // Cluster Grenade AoE proc!
+            const grenLv = state.levels.grenade || 0;
+            if (grenLv > 0 && (state.evolved.reaper || Math.random() < 0.22 + grenLv * 0.08)) {
+              state.aoeRings.push({ x: z.x, y: z.y, r: 6, maxR: 62 + grenLv * 6, color: '#f43f5e', life: 0.28 });
+              spawnParticles(z.x, z.y, '#fb7185', 8);
+              for (const oz of state.zombies) {
+                if (!oz._dead && oz !== z && Math.hypot(oz.x - z.x, oz.y - z.y) < 66 + grenLv * 6) {
+                  damageZombie(oz, dmg * (0.45 + grenLv * 0.1), false, '#fb7185');
+                }
+              }
+            }
+            if (b.pierceLeft > 0) b.pierceLeft--;
+            else { state.bullets.splice(i, 1); break; }
+          }
+        }
+      }
+
+      // Boss-ONLY Dodgeable Projectiles! (Player can dodge by moving left/right!)
+      for (let i = state.bossProjectiles.length - 1; i >= 0; i--) {
+        const bp = state.bossProjectiles[i];
+        bp.x += bp.vx * dt; bp.y += bp.vy * dt;
+        // Check hit on movable Hero!
+        if (Math.hypot(bp.x - state.playerX, bp.y - PLAYER_Y) < 22) {
+          state.bossProjectiles.splice(i, 1);
+          state.heroHitFlash = 0.35;
+          damageWall(bp.dmg, state.playerX, `💥 被Boss弹幕击中 -${Math.round(bp.dmg)}`);
+          if (state.gameOver) return;
+          continue;
+        }
+        if (bp.y > H + 20 || bp.x < -20 || bp.x > W + 20) {
+          state.bossProjectiles.splice(i, 1);
+        }
+      }
+
+      // Collectible Supply Drops (Run left/right to pick up!)
+      for (let i = state.drops.length - 1; i >= 0; i--) {
+        const d = state.drops[i];
+        if (d.y < PLAYER_Y - 4) d.y += 120 * dt;
+        if (Math.hypot(d.x - state.playerX, d.y - PLAYER_Y) < 34) {
+          state.drops.splice(i, 1);
+          SFX.pickup();
+          if (d.kind === 'heal') {
+            const hAmt = Math.round(state.wallMaxHp * 0.18);
+            state.wallHp = Math.min(state.wallMaxHp, state.wallHp + hAmt);
+            spawnFloatText(state.playerX, PLAYER_Y - 34, `💚 拾取医疗箱 +${hAmt}`, '#34d399', 13);
+          } else {
+            state.gatlingBuff = Math.max(state.gatlingBuff, 3.2);
+            spawnFloatText(state.playerX, PLAYER_Y - 34, '⚡ 拾取弹药箱！射速暴走！', '#fde047', 13);
+          }
+          updateHUD();
+        }
+      }
+
+      // Zombies Movement & Boss Attacks
+      for (let i = state.zombies.length - 1; i >= 0; i--) {
+        const z = state.zombies[i];
+        if (z._dead) { state.zombies.splice(i, 1); continue; }
+        if (z.hitFlash > 0) z.hitFlash -= dt;
+        if (z.slowTimer > 0) z.slowTimer -= dt;
+        if (z.stunTimer > 0) { z.stunTimer -= dt; continue; }
+
+        if (z.burnTimer > 0) {
+          z.burnTimer -= dt;
+          z.hp -= z.burnDmg * dt;
+          if (Math.random() < 0.14) spawnParticles(z.x, z.y, '#fb923c', 1);
+          if (z.hp <= 0) { killZombie(z); continue; }
+        }
+
+        const slowMult = z.slowTimer > 0 ? (state.evolved.frost ? 0.35 : 0.52) : 1;
+
+        // Boss fires dodgeable projectiles + summons minions!
+        if (z.isBoss) {
+          z.shootCd -= dt;
+          if (z.shootCd <= 0 && z.y > 45) {
+            z.shootCd = Math.max(1.8, 3.0 - state.stage * 0.05);
+            const aim = Math.atan2(PLAYER_Y - z.y, state.playerX - z.x);
+            const cnt = z.projCount || 3;
+            for (let k = 0; k < cnt; k++) {
+              const ang = aim + (k - (cnt - 1) / 2) * 0.28;
+              state.bossProjectiles.push({
+                x: z.x, y: z.y + 20,
+                vx: Math.cos(ang) * 195, vy: Math.sin(ang) * 195,
+                dmg: Math.round(45 + state.stage * 8), color: z.projColor
+              });
+            }
+            spawnFloatText(z.x, z.y - 44, '⚠️ Boss 发射弹幕！快走位躲开！', '#fde047', 12);
+          }
+          z.summonCd -= dt;
+          if (z.summonCd <= 0) {
+            z.summonCd = 4.5;
+            spawnZombie('bball');
+            if (state.stage >= 3) spawnZombie('bomber');
+          }
+        }
+
+        if (z.y + z.radius < WALL_Y) {
+          let stepY = z.speed * slowMult * dt;
+          if (z.behavior === 'hop') {
+            const hopWave = Math.max(0.2, Math.sin(state.animTime * 8 + z.phase));
+            stepY *= hopWave * 1.5;
+          }
+          z.y += stepY;
+          if (z.behavior === 'zigzag') {
+            z.x = Math.max(24, Math.min(W - 24, z.x + Math.sin(state.animTime * 4.5 + z.phase) * 65 * dt));
+          }
+        } else {
+          if (z.behavior === 'bomber') {
+            SFX.boom();
+            state.aoeRings.push({ x: z.x, y: WALL_Y, r: 10, maxR: 84, color: '#ef4444', life: 0.45 });
+            z._dead = true;
+            damageWall(z.dmg, z.x, `💣 瓦斯自爆 -${z.dmg}`);
+            if (state.gameOver) return;
+            continue;
+          }
+          z.atkCd -= dt;
+          if (z.atkCd <= 0) {
+            z.atkCd = 0.85;
+            damageWall(z.dmg, z.x);
+            if (state.gameOver) return;
+          }
+        }
+      }
+
+      // Magnetic XP Gems fly toward movable Hero!
+      for (let i = state.gems.length - 1; i >= 0; i--) {
+        const g = state.gems[i];
+        const dx = state.playerX - g.x, dy = PLAYER_Y - g.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        g.vx += (dx / dist) * 1100 * dt; g.vy += (dy / dist) * 1100 * dt;
+        g.vx *= 0.93; g.vy *= 0.93;
+        g.x += g.vx * dt; g.y += g.vy * dt;
+        if (dist < 28) {
+          state.xp += g.val;
+          state.gems.splice(i, 1);
+          updateHUD();
+          if (state.upgradesDone < state.maxUpgrades && state.xp >= state.xpNeeded) {
+            openUpgradeModal();
+            return;
+          }
+        }
+      }
+
+      // FX updates
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i]; p.x += p.vx; p.y += p.vy; p.life -= dt * 2.2;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+      for (let i = state.casings.length - 1; i >= 0; i--) {
+        const cs = state.casings[i]; cs.x += cs.vx * dt; cs.y += cs.vy * dt; cs.vy += 260 * dt; cs.life -= dt;
+        if (cs.life <= 0) state.casings.splice(i, 1);
+      }
+      for (let i = state.lightnings.length - 1; i >= 0; i--) {
+        state.lightnings[i].life -= dt; if (state.lightnings[i].life <= 0) state.lightnings.splice(i, 1);
+      }
+      for (let i = state.aoeRings.length - 1; i >= 0; i--) {
+        const rg = state.aoeRings[i]; rg.life -= dt; rg.r += (rg.maxR - rg.r) * dt * 10;
+        if (rg.life <= 0) state.aoeRings.splice(i, 1);
+      }
+      for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+        const f = state.floatTexts[i]; f.y -= dt * 38; f.life -= dt * 1.4;
+        if (f.life <= 0) state.floatTexts.splice(i, 1);
+      }
+    }
+
+    // =========================================================================
+    // 10. Articulated Humanoid Renderer (24 Distinct Zombies + Movable Human Hero!)
+    // =========================================================================
+    function drawHumanoidZombie(z) {
+      const s = z.scale || 1;
+      const walkFreq = z.behavior === 'fast' ? 13 : z.behavior === 'hop' ? 8 : 7;
+      const legSwing = Math.sin(state.animTime * walkFreq + z.phase) * 5;
+      const hopY = z.behavior === 'hop' ? -Math.abs(Math.sin(state.animTime * 8 + z.phase)) * 8 : 0;
+
+      ctx.save();
+      ctx.translate(z.x, z.y + hopY);
+      ctx.scale(s, s);
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(0, 18 - hopY / s, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Boss aura
+      if (z.isBoss) {
+        const p = 1 + 0.08 * Math.sin(state.animTime * 6);
+        ctx.strokeStyle = z.projColor + '99';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 22 * p, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      const skin = z.hitFlash > 0 ? '#ffffff' : z.slowTimer > 0 ? '#38bdf8' : z.skin;
+      const shirt = z.hitFlash > 0 ? '#ffffff' : z.slowTimer > 0 ? '#0284c7' : z.shirt;
+      const pants = z.hitFlash > 0 ? '#ffffff' : z.pants;
+
+      // 1. Animated Walking Legs
+      ctx.fillStyle = pants;
+      ctx.fillRect(-7, 6, 5, 11 + legSwing * 0.45);
+      ctx.fillRect(2, 6, 5, 11 - legSwing * 0.45);
+      // Boots
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(-8, 15 + legSwing * 0.45, 6, 3);
+      ctx.fillRect(2, 15 - legSwing * 0.45, 6, 3);
+
+      // 2. Clothed Humanoid Torso
+      ctx.fillStyle = shirt;
+      ctx.beginPath();
+      ctx.roundRect(-9, -6, 18, 14, 4);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+
+      // Special Outfit Details
+      if (z.hat === 'tie') {
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(-2.5, 4); ctx.lineTo(0, 7); ctx.lineTo(2.5, 4); ctx.closePath(); ctx.fill();
+      } else if (z.prop === 'bomb') {
+        // Red pulsing gas cylinder strapped on chest!
+        const bp = 0.55 + 0.45 * Math.sin(state.animTime * 16);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(-6, -4, 12, 10);
+        ctx.fillStyle = `rgba(254, 240, 138, ${bp})`;
+        ctx.beginPath(); ctx.arc(0, 1, 3.5, 0, Math.PI * 2); ctx.fill();
+      } else if (z.hat === 'nursecap') {
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(-1.5, -2, 3, 7); ctx.fillRect(-3.5, 0, 7, 3);
+      }
+
+      // 3. Articulated Reaching Arms
+      ctx.strokeStyle = skin; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-9, -3); ctx.lineTo(-12, 7 + legSwing * 0.35);
+      ctx.moveTo(9, -3);  ctx.lineTo(12, 7 - legSwing * 0.35);
+      ctx.stroke();
+
+      // 4. Held Props / Weapons (Briefcase, Cleaver, Shield, Wrench, Axe, Guitar, Dumbbell)
+      if (z.prop === 'shield') {
+        ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+        ctx.fillRect(-12, 4, 24, 9); ctx.strokeRect(-12, 4, 24, 9);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(-6, 6.5, 12, 4);
+      } else if (z.prop === 'cleaver' || z.prop === 'axe') {
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(11, 2, 7, 8);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(15, 7, 3, 3);
+      } else if (z.prop === 'briefcase') {
+        ctx.fillStyle = '#78350f'; ctx.fillRect(-16, 6, 7, 6);
+      } else if (z.prop === 'wrench' || z.prop === 'baton') {
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(12, 6); ctx.lineTo(16, 13); ctx.stroke();
+      } else if (z.prop === 'guitar') {
+        ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(13, 8, 4.5, 0, Math.PI * 2); ctx.fill();
+      } else if (z.prop === 'dumbbell') {
+        ctx.fillStyle = '#475569'; ctx.fillRect(-17, 5, 8, 3); ctx.fillRect(9, 5, 8, 3);
+      }
+
+      // 5. Head + Face + Zombie Jaw
+      ctx.fillStyle = skin;
+      ctx.beginPath(); ctx.arc(0, -12, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+
+      // Eyes & Mouth
+      ctx.fillStyle = z.isBoss ? '#fde047' : '#ef4444';
+      ctx.fillRect(-4, -13, 2.5, 2.5);
+      ctx.fillRect(1.5, -13, 2.5, 2.5);
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(-3, -8.5, 6, 2);
+
+      // 6. Distinct Hats / Hair / Helmets (Makes all 24 types instantly recognizable!)
+      if (z.hat === 'hardhat') {
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -14, 8.2, Math.PI, 0); ctx.fill(); ctx.fillRect(-9, -15, 18, 2.5);
+      } else if (z.hat === 'cone') {
+        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(-8, -14); ctx.lineTo(8, -14); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(-4.5, -20, 9, 2.5);
+      } else if (z.hat === 'nursecap') {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(-6, -22, 12, 5);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(-1, -21, 2, 3); ctx.fillRect(-2, -20, 4, 1.5);
+      } else if (z.hat === 'chefhat') {
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, -21, 7, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(-6, -19, 12, 5);
+      } else if (z.hat === 'policecap' || z.hat === 'swathelm' || z.hat === 'camohelm' || z.hat === 'fbhelm') {
+        ctx.fillStyle = z.hat === 'policecap' ? '#1e3a8a' : z.hat === 'camohelm' ? '#3f6212' : z.hat === 'fbhelm' ? '#7c3aed' : '#0f172a';
+        ctx.beginPath(); ctx.arc(0, -14, 8.5, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(-2, -19, 4, 3);
+      } else if (z.hat === 'firehelm') {
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, -14, 9, Math.PI, 0); ctx.fill(); ctx.fillRect(-10, -15, 20, 3);
+      } else if (z.hat === 'mohawk') {
+        ctx.fillStyle = '#c084fc'; ctx.fillRect(-2, -24, 4, 8);
+      } else if (z.hat === 'clown') {
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(-8, -15, 4, 0, Math.PI * 2); ctx.arc(8, -15, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -10.5, 2.2, 0, Math.PI * 2); ctx.fill();
+      } else if (z.hat === 'veil') {
+        ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(-11, -4); ctx.lineTo(11, -4); ctx.closePath(); ctx.fill();
+      } else if (z.hat === 'qinghat') {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-9, -19, 18, 3); ctx.beginPath(); ctx.arc(0, -19, 6, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.fillRect(-2.5, -16, 5, 9); // Yellow talisman on forehead!
+      } else if (z.hat === 'shades' || z.hat === 'glasses') {
+        ctx.fillStyle = '#09090b'; ctx.fillRect(-6, -14, 5, 3); ctx.fillRect(1, -14, 5, 3);
+      } else if (z.hat === 'gasmask') {
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, -10, 4.5, 0, Math.PI * 2); ctx.fill();
+      } else if (z.hat === 'headband' || z.hat === 'bandana') {
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(-7.5, -17, 15, 3);
+      } else if (z.hat === 'horns' || z.hat === 'samurai') {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.moveTo(-6, -18); ctx.lineTo(-14, -29); ctx.lineTo(-2, -20); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(6, -18); ctx.lineTo(14, -29); ctx.lineTo(2, -20); ctx.closePath(); ctx.fill();
+      } else if (z.hat === 'cyber' || z.hat === 'plague') {
+        ctx.fillStyle = z.projColor; ctx.fillRect(-7, -16, 14, 4);
+      }
+
+      // Stun stars
+      if (z.stunTimer > 0) {
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(0, -24, 8, 3, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Lane-alignment headshot lock-on indicator!
+      if (Math.abs(z.x - state.playerX) < 36 && z.y > 0) {
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.78)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, -12, 10.5, 0, Math.PI * 2); ctx.stroke();
+      }
+      // HP bar for damaged non-boss zombies
+      if (!z.isBoss && z.hp < z.maxHp) {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-13, -27, 26, 3.5);
+        ctx.fillStyle = '#f43f5e'; ctx.fillRect(-13, -27, 26 * Math.max(0, z.hp / z.maxHp), 3.5);
+      }
+      ctx.restore();
+    }
+
+    function drawMovableHero() {
+      const hero = getHero();
+      const running = Math.abs(state.playerVx) > 8;
+      const runLeg = running ? Math.sin(state.animTime * 18) * 6 : 0;
+
+      ctx.save();
+      ctx.translate(state.playerX, PLAYER_Y);
+
+      // Crisp straight-ahead vertical tactical sightline!
+      ctx.save();
+      ctx.strokeStyle = hero.color + '55';
+      ctx.lineWidth = 1.6; ctx.setLineDash([8, 7]);
+      ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(0, -WALL_Y); ctx.stroke();
+      ctx.restore();
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath(); ctx.ellipse(0, 18, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Evolution / Buff Aura
+      if (state.evolved.inferno || state.evolved.railgun || state.evolved.frost || state.gatlingBuff > 0) {
+        ctx.strokeStyle = state.gatlingBuff > 0 ? '#fde047' : hero.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 14, 20 + Math.sin(state.animTime * 8) * 2, 7, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      const flash = state.heroHitFlash > 0;
+      // 1. Running Legs + Tactical Boots
+      ctx.fillStyle = flash ? '#ffffff' : '#1e293b';
+      ctx.fillRect(-7, 5, 5.5, 11 + runLeg * 0.5);
+      ctx.fillRect(1.5, 5, 5.5, 11 - runLeg * 0.5);
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(-8, 14 + runLeg * 0.5, 6.5, 3.5);
+      ctx.fillRect(1.5, 14 - runLeg * 0.5, 6.5, 3.5);
+
+      // 2. Hero Armored Jacket / Cape
+      ctx.fillStyle = flash ? '#ffffff' : hero.suit;
+      ctx.beginPath(); ctx.roundRect(-10, -10, 20, 17, 5); ctx.fill();
+      ctx.strokeStyle = hero.color; ctx.lineWidth = 1.4; ctx.stroke();
+
+      // 3. Human Head + Hair + Tactical Headband/Visor
+      ctx.fillStyle = flash ? '#ffffff' : '#fed7aa';
+      ctx.beginPath(); ctx.arc(0, -17, 7.5, 0, Math.PI * 2); ctx.fill();
+      // Hair
+      ctx.fillStyle = hero.hair;
+      ctx.beginPath(); ctx.arc(0, -19, 7.8, Math.PI, 0); ctx.fill();
+      // Headband / Visor
+      ctx.fillStyle = hero.headband;
+      ctx.fillRect(-7.5, -20, 15, 3);
+
+      // 4. Aiming Human Arms + Visible Rifle/Weapon!
+      ctx.save();
+      ctx.translate(0, -6);
+      ctx.rotate(state.aimAngle);
+      // Rifle body
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-2 - state.recoil, -4, 25, 8);
+      ctx.fillStyle = hero.color;
+      ctx.fillRect(12 - state.recoil, -3, 9, 4);
+      // Hands holding gun
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath(); ctx.arc(4 - state.recoil, 3, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(12 - state.recoil, -2, 3, 0, Math.PI * 2); ctx.fill();
+      // Muzzle flash
+      if (state.muzzleFlash > 0) {
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(27 - state.recoil, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function draw() {
+      ctx.save();
+      if (state.shake > 0) ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+
+      const zoneIdx = Math.min(5, Math.floor((state.stage - 1) / 5));
+      const bgColors = ['#0c1220', '#12101d', '#0f181c', '#18140d', '#1c0f16', '#140914'];
+      ctx.fillStyle = bgColors[zoneIdx];
+      ctx.fillRect(0, 0, W, H);
+
+      // Road lane markings
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 2; ctx.setLineDash([14, 14]);
+      for (let x = W / 3; x < W - 10; x += W / 3) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WALL_Y); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Defense Wall & Hero Walkable Zone
+      ctx.fillStyle = state.wallFlash > 0 ? '#7f1d1d' : '#1a2234';
+      ctx.fillRect(0, WALL_Y, W, H - WALL_Y);
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
+      for (let x = -20; x < W + 20; x += 28) {
+        ctx.beginPath();
+        ctx.moveTo(x, WALL_Y + 5); ctx.lineTo(x + 12, WALL_Y + 5);
+        ctx.lineTo(x + 4, WALL_Y + 12); ctx.lineTo(x - 8, WALL_Y + 12);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = state.wallHp / state.wallMaxHp < 0.35 ? '#ef4444' : '#38bdf8';
+      ctx.fillRect(0, WALL_Y, W, 3.5);
+
+      // Ground Battle Decals (scorch/frost/slime marks)
+      for (const dc of state.decals) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, dc.life * 0.4);
+        ctx.fillStyle = dc.color;
+        ctx.beginPath(); ctx.ellipse(dc.x, dc.y, dc.r, dc.r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // AoE Rings
+      for (const rg of state.aoeRings) {
+        ctx.save(); ctx.globalAlpha = Math.max(0, rg.life * 1.4);
+        ctx.strokeStyle = rg.color; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Parachute Supply Drops (Unmistakable friendly crates!)
+      for (const d of state.drops) {
+        ctx.save(); ctx.translate(d.x, d.y);
+        // White parachute canopy
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
+        ctx.beginPath(); ctx.arc(0, -18, 12, Math.PI, 0); ctx.fill();
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.7)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(-10, -18); ctx.lineTo(-6, -8); ctx.moveTo(10, -18); ctx.lineTo(6, -8); ctx.stroke();
+        ctx.fillStyle = d.kind === 'heal' ? '#10b981' : '#f59e0b';
+        ctx.beginPath(); ctx.roundRect(-12, -8, 24, 20, 5); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.kind === 'heal' ? '医疗' : '暴走', 0, 5);
+        ctx.restore();
+      }
+
+      // Orbital Sky-Laser Beams
+      for (const ob of state.orbitalBeams) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ob.life * 2.2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.fillRect(ob.x - ob.width / 2, 0, ob.width, WALL_Y);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(ob.x - ob.width * 0.2, 0, ob.width * 0.4, WALL_Y);
+        ctx.restore();
+      }
+
+      // Full-Arena Bouncing Patrol Sawblades
+      const sawLvD = state.levels.saw || 0;
+      if (sawLvD > 0 && state.sawblades.length > 0) {
+        const sawR = state.evolved.reaper ? 21 : 13 + Math.min(6, sawLvD * 1.5);
+        for (const sb of state.sawblades) {
+          ctx.save(); ctx.translate(sb.x, sb.y); ctx.rotate(state.animTime * 18);
+          ctx.fillStyle = state.evolved.reaper ? '#f43f5e' : '#e2e8f0';
+          ctx.strokeStyle = state.evolved.reaper ? '#fde047' : '#38bdf8';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let t = 0; t < 16; t++) {
+            const a = (t * Math.PI) / 8;
+            const rr = t % 2 === 0 ? sawR : sawR * 0.62;
+            if (t === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+            else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Homing Missiles
+      for (const m of state.missiles) {
+        ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(Math.atan2(m.vy, m.vx));
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-7, -3, 14, 6);
+        ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.moveTo(7, -3); ctx.lineTo(12, 0); ctx.lineTo(7, 3); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      // Orbiting Drones
+      const dLvD = state.levels.drone || 0;
+      if (dLvD > 0) {
+        const cnt = state.evolved.mecha ? 3 : Math.min(2, dLvD);
+        for (let d = 0; d < cnt; d++) {
+          const dx = state.playerX + (d === 0 ? -36 : d === 1 ? 36 : 0);
+          const dy = PLAYER_Y - (d === 2 ? 34 : 18) + Math.sin(state.animTime * 6 + d) * 3;
+          ctx.save(); ctx.translate(dx, dy);
+          ctx.fillStyle = '#a855f7'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#e9d5ff'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // XP Gems
+      for (const g of state.gems) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(g.x, g.y - 5); ctx.lineTo(g.x + 4, g.y); ctx.lineTo(g.x, g.y + 5); ctx.lineTo(g.x - 4, g.y); ctx.closePath(); ctx.fill();
+      }
+
+      // Zombies sorted by Y for natural depth overlap!
+      const sortedZ = state.zombies.slice().sort((a, b) => a.y - b.y);
+      for (const z of sortedZ) drawHumanoidZombie(z);
+
+      // Boss Projectiles (Glowing Orbs)
+      for (const bp of state.bossProjectiles) {
+        ctx.fillStyle = bp.color;
+        ctx.beginPath(); ctx.arc(bp.x, bp.y, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(bp.x, bp.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Bullets
+      for (const b of state.bullets) {
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = state.evolved.inferno || state.evolved.railgun ? 4.5 : 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx * 0.024, b.y - b.vy * 0.024); ctx.stroke();
+      }
+
+      // Chain Lightnings
+      for (const l of state.lightnings) {
+        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.6;
+        const mx = (l.x1 + l.x2) / 2 + (Math.random() - 0.5) * 18;
+        const my = (l.y1 + l.y2) / 2 + (Math.random() - 0.5) * 18;
+        ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(mx, my); ctx.lineTo(l.x2, l.y2); ctx.stroke();
+      }
+
+      // Brass Casings
+      ctx.fillStyle = '#fbbf24';
+      for (const cs of state.casings) ctx.fillRect(cs.x, cs.y, 3, 2);
+
+      // Movable Humanoid Hero!
+      drawMovableHero();
+
+      // Particles & Floating Texts
+      for (const p of state.particles) {
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      for (const f of state.floatTexts) {
+        ctx.globalAlpha = Math.max(0, f.life);
+        ctx.font = `900 ${f.size}px -apple-system, sans-serif`; ctx.textAlign = 'center';
+        ctx.fillStyle = '#020617'; ctx.fillText(f.text, f.x + 1, f.y + 1);
+        ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
+      }
+      ctx.globalAlpha = 1;
+      // Red Danger Vignette when wall HP is low or zombies breach close!
+      const dangerBreach = state.zombies.some(z => z.y + z.radius > WALL_Y - 75);
+      if (dangerBreach || state.wallHp / state.wallMaxHp < 0.4) {
+        const pulse = 0.14 + 0.12 * Math.sin(state.animTime * 8);
+        const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.25, W / 2, H / 2, H * 0.72);
+        vig.addColorStop(0, 'rgba(220, 38, 38, 0)');
+        vig.addColorStop(1, `rgba(220, 38, 38, ${pulse})`);
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (state.screenFlash > 0) {
+        ctx.fillStyle = `rgba(255, 250, 220, ${Math.min(0.45, state.screenFlash)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 11. Stage Flow, End Modal, Guide & Ads
+    // =========================================================================
+    function startStage(stageNum, resetBuild) {
+      const hero = getHero();
+      state.stage = Math.min(state.maxStages, Math.max(1, stageNum));
+      state.upgradesDone = 0;
+      state.xp = 0;
+      state.xpNeeded = 75 + (state.stage - 1) * 24;
+      state.combo = 0; state.comboTimer = 0; state.surgeTimer = 15; state.surgeBannerTimer = 0;
+      state.bossSpawned = false;
+      state.boss = null;
+      state.zombies = [];
+      state.bossProjectiles = [];
+      state.drops = [];
+      state.bullets = [];
+      state.gems = [];
+      state.particles = [];
+      state.lightnings = [];
+      state.aoeRings = [];
+      state.missiles = [];
+      state.orbitalBeams = [];
+      state.sawblades = [];
+      state.decals = [];
+      state.vampKills = 0;
+      state.screenFlash = 0;
+      state.floatTexts = [];
+      state.paused = false;
+      state.gameOver = false;
+      state.ultTimer = 0;
+      state.gatlingBuff = 0;
+      state.playerX = W / 2;
+      state.targetMoveX = null;
+
+      if (resetBuild) {
+        state.kills = 0;
+        state.levels = {};
+        state.levels[hero.startSkill] = 1;
+        if (hero.extraSkill) state.levels[hero.extraSkill] = 1;
+        state.evolved = { inferno: false, railgun: false, frost: false, mecha: false, reaper: false };
+        state.wallMaxHp = 600 + (hero.bonusWallHp || 0);
+        state.wallHp = state.wallMaxHp;
+      } else {
+        state.wallHp = state.wallMaxHp;
+      }
+
+      document.getElementById('endModal').classList.add('hidden');
+      renderSynergyStrip();
+      updateHUD();
+    }
+
+    function showEndModal(won) {
+      state.gameOver = true;
+      state.paused = true;
+      const modal = document.getElementById('endModal');
+      const prim = document.getElementById('btnEndPrimary');
+      if (won) {
+        document.getElementById('endEmoji').textContent = '🏆';
+        document.getElementById('endTitle').textContent = `第 ${state.stage} 关 Boss 击杀！`;
+        document.getElementById('endSub').textContent = state.stage < state.maxStages
+          ? `守住防线！累计击杀 ${state.kills} 只丧尸。下一关：第 ${state.stage + 1} 关·${getZoneName(state.stage + 1)}`
+          : `🎉 传奇通关全部 30 关末日战役！累计击杀 ${state.kills} 只丧尸！`;
+        prim.textContent = state.stage < state.maxStages ? `挑战第 ${state.stage + 1} 关 →` : '重新挑战第 1 关';
+        prim.onclick = () => startStage(state.stage < state.maxStages ? state.stage + 1 : 1, state.stage >= state.maxStages);
+      } else {
+        document.getElementById('endEmoji').textContent = '💀';
+        document.getElementById('endTitle').textContent = `防线在第 ${state.stage} 关被攻破！`;
+        document.getElementById('endSub').textContent = `已坚持到第 ${state.upgradesDone}/10 次升级！看一次激励视频立即核弹清场 + 满血复活翻盘！`;
+        prim.textContent = '📺 看激励视频核弹清场 + 满血复活';
+        prim.onclick = () => {
+          modal.classList.add('hidden');
+          playAd('核弹清场 + 城墙满血复活', () => {
+            state.wallHp = state.wallMaxHp;
+            triggerNukeEffect();
+            state.gameOver = false; state.paused = false;
+            updateHUD();
+          });
+        };
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function triggerNukeEffect() {
+      SFX.boom(); state.shake = 15; state.screenFlash = 0.45; state.bossProjectiles = [];
+      state.aoeRings.push({ x: W / 2, y: WALL_Y * 0.5, r: 20, maxR: W * 0.85, color: '#f97316', life: 0.55 });
+      spawnParticles(W / 2, H / 2, '#fb923c', 48);
+      for (const z of state.zombies) {
+        if (z.isBoss) damageZombie(z, z.maxHp * 0.28, true, '#fb923c');
+        else damageZombie(z, 999999, true, '#fde047');
+      }
+      showToast('☢️ 战术核弹已清屏！');
+    }
+
+    let adTimer = null;
+    function playAd(label, onDone) {
+      state.paused = true;
+      const modal = document.getElementById('adModal');
+      const fill = document.getElementById('adFill');
+      const count = document.getElementById('adCount');
+      const btn = document.getElementById('btnAdClaim');
+      document.getElementById('adTitle').textContent = `完播获得：${label}`;
+      fill.style.width = '0%';
+      btn.disabled = true; btn.className = 'cta-btn cta-muted'; btn.style.opacity = '0.6'; btn.textContent = '广告播放中...';
+      modal.classList.remove('hidden');
+
+      let ms = 0, total = 2200;
+      clearInterval(adTimer);
+      adTimer = setInterval(() => {
+        ms += 100;
+        fill.style.width = Math.min(100, (ms / total) * 100) + '%';
+        const s = Math.max(0, Math.ceil((total - ms) / 1000));
+        count.textContent = s > 0 ? `${s} 秒后领奖` : '已满足领奖条件';
+        if (ms >= total) {
+          clearInterval(adTimer);
+          btn.disabled = false; btn.className = 'cta-btn cta-green btn-press'; btn.style.opacity = '1'; btn.textContent = '领取奖励并返回';
+          btn.onclick = () => {
+            modal.classList.add('hidden');
+            state.adViews++; state.revenue += 0.15;
+            updateHUD(); onDone();
+          };
+        }
+      }, 100);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function renderGuideModal() {
+      document.getElementById('recipeList').innerHTML = SYNERGIES.map(syn => {
+        const reqNames = syn.req.map(id => {
+          const u = UPGRADE_POOL.find(x => x.id === id);
+          const has = (state.levels[id] || 0) >= 1;
+          return `<span style="padding:2px 6px;border-radius:6px;background:${has ? 'rgba(52,211,153,0.22)' : 'rgba(15,23,42,0.75)'};color:${has ? '#6ee7b7' : '#cbd5e1'};font-size:10px;font-weight:800;">${u.icon}${u.name}${has ? '✓' : ''}</span>`;
+        }).join(' + ');
+        return `<div class="recipe-box"><div style="font-size:12.5px;font-weight:900;color:${syn.color};">${syn.icon} ${syn.name} → 【${syn.evolvedName}】</div><div style="margin:4px 0;display:flex;flex-wrap:wrap;gap:4px;">${reqNames}</div><div style="font-size:10px;color:#94a3b8;">${syn.desc}</div></div>`;
+      }).join('');
+
+      const bTags = { normal: '常规近战', fast: '高速冲锋', armor: '厚甲抗伤', shield: '举盾减伤', heavy: '重型高血', zigzag: '蛇皮走位', hop: '僵尸跳跃', fireres: '免疫火焰', bomber: '贴墙自爆' };
+      const dexHtml = ZOMBIE_CATALOG.map(z =>
+        `<div class="dex-item"><strong style="color:#f8fafc;">${z.name}</strong><div style="color:#94a3b8;font-size:9.5px;margin-top:2px;">特性：${bTags[z.behavior] || '近战'} · 第${z.minStage}关起</div></div>`
+      ).join('') + BOSS_CATALOG.map(b =>
+        `<div class="dex-item" style="border-color:rgba(244,63,94,0.45);"><strong style="color:#fda4af;">👑 ${b.name} (BOSS)</strong><div style="color:#fde68a;font-size:9.5px;margin-top:2px;">${b.desc}</div></div>`
+      ).join('');
+      document.getElementById('zombieDexGrid').innerHTML = dexHtml;
+    }
+
+    // =========================================================================
+    // 12. Controls (Pointer Drag Left/Right + Keyboard A/D/Arrows) & Loop
+    // =========================================================================
+    function bindEvents() {
+      let dragging = false;
+      const setMoveFromClientX = (clientX) => {
+        const r = canvas.getBoundingClientRect();
+        state.targetMoveX = Math.max(28, Math.min(W - 28, clientX - r.left));
+      };
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.paused) return;
+        dragging = true;
+        setMoveFromClientX(e.clientX);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (dragging && !state.paused) setMoveFromClientX(e.clientX);
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { state.keys.left = true; state.targetMoveX = null; }
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { state.keys.right = true; state.targetMoveX = null; }
+        if (e.key === ' ' && !state.paused) castHeroUlt();
+        if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') togglePauseModal();
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') state.keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') state.keys.right = false;
+      });
+
+      document.getElementById('btnStartBattle').addEventListener('click', () => {
+        document.getElementById('heroModal').classList.add('hidden');
+        startStage(state.stage, true);
+      });
+      document.getElementById('btnHeroSwitch').addEventListener('click', () => {
+        state.paused = true; renderHeroLobby();
+        document.getElementById('heroModal').classList.remove('hidden');
+      });
+
+      const openStages = () => { state.paused = true; renderStageSelector(); document.getElementById('stageModal').classList.remove('hidden'); };
+      document.getElementById('stagePill').addEventListener('click', openStages);
+      document.getElementById('btnOpenStagesFromLobby').addEventListener('click', openStages);
+      document.getElementById('btnCloseStage').addEventListener('click', () => {
+        document.getElementById('stageModal').classList.add('hidden');
+        if (document.getElementById('heroModal').classList.contains('hidden') && !state.gameOver) state.paused = false;
+      });
+
+      document.getElementById('btnUlt').addEventListener('click', castHeroUlt);
+
+      document.getElementById('btnReroll').addEventListener('click', () => {
+        document.getElementById('upgradeModal').classList.add('hidden');
+        playAd('刷新 3 张全新装备卡', () => {
+          state.currentChoices = rollThreeChoices(); renderChoiceCards();
+          document.getElementById('upgradeModal').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('btnTakeAll').addEventListener('click', () => {
+        document.getElementById('upgradeModal').classList.add('hidden');
+        playAd('三张装备卡全都要！', () => { applyUpgrades(state.currentChoices); showToast('🔥 火力拉满！三张强化卡全部生效！'); });
+      });
+
+      document.getElementById('btnNuke').addEventListener('click', () => {
+        if (state.gameOver || state.paused) return;
+        playAd('战术核弹全屏清怪', () => { state.paused = false; triggerNukeEffect(); });
+      });
+
+      document.getElementById('btnGuide').addEventListener('click', () => {
+        state.paused = true; renderGuideModal();
+        document.getElementById('guideModal').classList.remove('hidden');
+      });
+      const closeGuide = () => {
+        document.getElementById('guideModal').classList.add('hidden');
+        if (document.getElementById('upgradeModal').classList.contains('hidden') && document.getElementById('heroModal').classList.contains('hidden') && !state.gameOver) state.paused = false;
+      };
+      document.getElementById('btnCloseGuide').addEventListener('click', closeGuide);
+      document.getElementById('btnGuideOk').addEventListener('click', closeGuide);
+
+      document.getElementById('btnMetrics').addEventListener('click', () => {
+        state.paused = true;
+        document.getElementById('stAds').textContent = `${state.adViews} 次`;
+        document.getElementById('stRev').textContent = `¥${state.revenue.toFixed(2)}`;
+        document.getElementById('metricsModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseMetrics').addEventListener('click', () => {
+        document.getElementById('metricsModal').classList.add('hidden');
+        if (document.getElementById('upgradeModal').classList.contains('hidden') && document.getElementById('heroModal').classList.contains('hidden') && !state.gameOver) state.paused = false;
+      });
+
+      function togglePauseModal() {
+        if (state.gameOver) return;
+        const heroOpen = !document.getElementById('heroModal').classList.contains('hidden');
+        const upgOpen = !document.getElementById('upgradeModal').classList.contains('hidden');
+        const adOpen = !document.getElementById('adModal').classList.contains('hidden');
+        if (heroOpen || upgOpen || adOpen) return;
+        const pm = document.getElementById('pauseModal');
+        const willOpen = pm.classList.contains('hidden');
+        pm.classList.toggle('hidden', !willOpen);
+        state.paused = willOpen;
+      }
+      document.getElementById('btnPause').addEventListener('click', togglePauseModal);
+      document.getElementById('btnResume').addEventListener('click', togglePauseModal);
+      document.getElementById('btnPauseRestart').addEventListener('click', () => {
+        document.getElementById('pauseModal').classList.add('hidden');
+        startStage(state.stage, true);
+      });
+      document.getElementById('btnPauseStages').addEventListener('click', () => {
+        document.getElementById('pauseModal').classList.add('hidden');
+        renderStageSelector();
+        document.getElementById('stageModal').classList.remove('hidden');
+      });
+      document.getElementById('btnPauseHero').addEventListener('click', () => {
+        document.getElementById('pauseModal').classList.add('hidden');
+        renderHeroLobby();
+        document.getElementById('heroModal').classList.remove('hidden');
+      });
+      document.getElementById('btnSound').addEventListener('click', (e) => { e.currentTarget.textContent = SFX.toggle() ? '🔇' : '🔊'; });
+      document.getElementById('btnEndShare').addEventListener('click', () => showToast('🎬 模拟发抖音炫耀极限走位通关成功！已挂载小游戏锚点'));
+      document.getElementById('btnEndRestart').addEventListener('click', () => startStage(state.stage, true));
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    function init() {
+      resizeCanvas();
+      bindEvents();
+      renderHeroLobby();
+      renderSynergyStrip();
+      updateHUD();
+      requestAnimationFrame(loop);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  </script>
+</body>
+</html>

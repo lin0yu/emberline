@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>余烬守望 EMBERLINE · 设定集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#08090a;
+  --bg2:#0d1014;
+  --panel:#11151a;
+  --panel2:#151a20;
+  --line:rgba(233,228,216,.13);
+  --line2:rgba(233,228,216,.07);
+  --bone:#e9e4d8;
+  --muted:#8d949c;
+  --dim:#5f666e;
+  --ember:#ff7a3d;
+  --ember-soft:rgba(255,122,61,.14);
+  --cold:#6fd3e8;
+  --acid:#b6c24a;
+  --blood:#b4574f;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--bone);font-family:var(--sans);
+  font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 8% -10%, rgba(255,122,61,.09), transparent 60%),
+    radial-gradient(1000px 700px at 95% 15%, rgba(111,211,232,.06), transparent 65%),
+    radial-gradient(800px 800px at 50% 110%, rgba(180,87,79,.07), transparent 70%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  mix-blend-mode:overlay;
+}
+main,nav,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ember);color:#0a0a0a}
+img{display:block;max-width:100%}
+button,input,select{font-family:inherit;color:inherit}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(8,9,10,.78);border-bottom:1px solid var(--line2);
+}
+.nav-inner{
+  max-width:1320px;margin:0 auto;padding:0 32px;height:62px;
+  display:flex;align-items:center;gap:32px;
+}
+.brand{display:flex;align-items:baseline;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:9px;height:9px;border-radius:50%;background:var(--ember);
+  box-shadow:0 0 14px 3px rgba(255,122,61,.55);align-self:center;
+}
+.brand strong{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.06em}
+.brand em{font-style:normal;font-size:10px;letter-spacing:.32em;color:var(--dim)}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:12px;color:var(--muted)}
+.nav-links a{position:relative;padding:6px 0;transition:color .2s}
+.nav-links a:hover,.nav-links a.on{color:var(--bone)}
+.nav-links a.on::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ember)
+}
+.nav-meta{font-size:10px;letter-spacing:.16em;color:var(--dim);flex-shrink:0}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ember);z-index:41;box-shadow:0 0 10px rgba(255,122,61,.6)}
+
+/* ---------- shared ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.sec{padding:120px 0 20px;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:flex-end;gap:22px;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:52px}
+.sec-num{font-family:var(--serif);font-size:13px;letter-spacing:.22em;color:var(--ember);padding-bottom:6px;flex-shrink:0}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.4vw,44px);line-height:1.2;letter-spacing:.01em}
+.sec-en{margin-left:auto;font-size:10px;letter-spacing:.34em;color:var(--dim);padding-bottom:8px;white-space:nowrap}
+.sec-lead{max-width:720px;color:var(--muted);font-size:14px;margin-top:14px}
+.eyebrow{font-size:10.5px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 40px;min-height:calc(100vh - 62px);display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:64px;align-items:center;width:100%}
+.hero-copy .eyebrow{margin-bottom:26px;display:flex;align-items:center;gap:12px}
+.hero-copy .eyebrow::before{content:"";width:36px;height:1px;background:var(--ember)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(54px,7.6vw,104px);line-height:1.02;letter-spacing:.04em}
+.hero h1 .char{display:inline-block}
+.hero-en{margin-top:18px;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.42em;color:var(--ember)}
+.hero-en::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,122,61,.5),transparent)}
+.hero-sub{margin-top:26px;font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);color:var(--bone);font-weight:600;letter-spacing:.03em}
+.hero-lead{margin-top:16px;max-width:520px;color:var(--muted);font-size:14.5px}
+.hero-meta{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-meta div{padding:16px 14px 16px 0;border-right:1px solid var(--line2)}
+.hero-meta div:last-child{border-right:0}
+.hero-meta span{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim);margin-bottom:6px}
+.hero-meta strong{font-family:var(--serif);font-weight:600;font-size:13.5px;line-height:1.5}
+.pillars{margin-top:34px;display:grid;gap:12px}
+.pillar{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px dashed rgba(233,228,216,.12)}
+.pillar b{font-family:var(--serif);font-size:12px;color:var(--ember);font-weight:600}
+.pillar p{font-size:13px;color:var(--muted)}
+.pillar p strong{color:var(--bone);font-weight:500}
+.hero-visual{position:relative}
+.poster-frame{position:relative;border:1px solid rgba(233,228,216,.18);padding:10px;background:rgba(255,255,255,.02)}
+.poster-frame::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 0 1px rgba(255,122,61,.08);
+}
+.poster-frame img{width:100%;height:min(76vh,760px);object-fit:cover}
+.poster-cap{margin-top:14px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:var(--dim)}
+.vertical{position:absolute;right:-34px;top:0;writing-mode:vertical-rl;font-size:10px;letter-spacing:.34em;color:rgba(233,228,216,.28)}
+
+/* ---------- naming ---------- */
+.name-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.name-card{
+  position:relative;padding:24px 22px 20px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);transition:transform .25s,border-color .25s,background .25s;
+  overflow:hidden;
+}
+.name-card:hover{transform:translateY(-4px);border-color:rgba(233,228,216,.3)}
+.name-card.best{border-color:rgba(255,122,61,.55);background:linear-gradient(180deg,rgba(255,122,61,.09),rgba(255,122,61,.02))}
+.name-card.best::after{
+  content:"主推";position:absolute;top:0;right:0;padding:5px 12px;font-size:9.5px;letter-spacing:.18em;
+  background:var(--ember);color:#0a0a0a;font-weight:500;
+}
+.name-card h3{font-family:var(--serif);font-weight:900;font-size:27px;letter-spacing:.06em}
+.name-card .nen{margin-top:7px;font-size:9.5px;letter-spacing:.24em;color:var(--ember)}
+.name-card .nnote{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.65}
+.name-card .nidx{position:absolute;bottom:12px;right:18px;font-family:var(--serif);font-size:11px;color:rgba(233,228,216,.2)}
+
+/* ---------- world ---------- */
+.mech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:64px}
+.mech{padding:26px 22px;background:var(--panel);border-top:1px solid var(--line);position:relative}
+.mech:hover{background:var(--panel2)}
+.mech .mnum{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.mech h3{margin-top:16px;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.04em}
+.mech h3 span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;color:var(--ember);margin-top:5px}
+.mech p{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.world-split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:54px;margin-bottom:70px}
+.timeline{border-left:1px solid var(--line);padding-left:0}
+.tl{display:grid;grid-template-columns:74px 1fr;gap:18px;padding:16px 0 16px 20px;border-bottom:1px solid var(--line2);position:relative}
+.tl::before{content:"";position:absolute;left:-4px;top:26px;width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.tl.hot::before{background:var(--ember);box-shadow:0 0 10px rgba(255,122,61,.6)}
+.tl:last-child{border-bottom:0}
+.tl b{font-family:var(--serif);font-size:14px;color:var(--ember);letter-spacing:.05em}
+.tl p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.tl p strong{color:var(--bone);font-weight:500}
+.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.zone{background:var(--panel);border:1px solid var(--line);overflow:hidden;position:relative;transition:border-color .25s,transform .25s}
+.zone:hover{border-color:rgba(233,228,216,.3);transform:translateY(-3px)}
+.zone-img{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0c0e}
+.zone-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.zone:hover .zone-img img{transform:scale(1.04)}
+.zone-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,9,10,.9))}
+.zone-day{position:absolute;top:12px;left:12px;z-index:2;font-size:10px;letter-spacing:.18em;padding:4px 9px;background:rgba(8,9,10,.72);border:1px solid var(--line)}
+.zone-name{position:absolute;left:16px;bottom:12px;z-index:2;font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.06em}
+.zone-name em{display:block;font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:rgba(233,228,216,.55);margin-top:3px}
+.zone-body{padding:16px 16px 18px}
+.zone-body p{font-size:12.5px;color:var(--muted);line-height:1.7;min-height:64px}
+.zone-haz{margin-top:12px;display:flex;gap:6px;align-items:flex-start;font-size:11px;color:var(--dim)}
+.zone-haz b{color:var(--ember);font-weight:500;flex-shrink:0}
+
+/* ---------- protagonist ---------- */
+.hero-sec .split{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:54px;align-items:start}
+.p-hero{position:sticky;top:88px}
+.p-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.p-hero figcaption{margin-top:12px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+.palette{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw{font-size:9px;color:var(--dim)}
+.sw i{display:block;height:46px;margin-bottom:6px;border:1px solid rgba(255,255,255,.12)}
+.sw b{display:block;color:var(--bone);font-weight:400;font-size:10.5px;margin-bottom:2px}
+.p-name{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.p-name h2{font-family:var(--serif);font-weight:900;font-size:clamp(38px,4.4vw,58px);line-height:1;letter-spacing:.06em}
+.p-name .alias{font-size:12px;letter-spacing:.22em;color:var(--ember);padding-bottom:6px}
+.p-meta{margin-top:14px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.p-quote{margin:30px 0 28px;padding:18px 0 18px 24px;border-left:2px solid var(--ember);font-family:var(--serif);font-size:20px;letter-spacing:.04em;color:var(--bone)}
+.p-quote span{display:block;margin-top:8px;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:var(--dim)}
+.blk{margin-top:36px}
+.blk h3{font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--bone);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.blk h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.blk h3 b{font-size:10px;letter-spacing:.2em;color:var(--ember);font-weight:400}
+.appear{display:grid;gap:0}
+.appear li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(233,228,216,.1);font-size:13px;color:var(--muted)}
+.appear li b{font-family:var(--serif);color:var(--dim);font-size:11px;padding-top:3px}
+.appear li:last-child{border-bottom:0}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.triad div{padding:16px;background:var(--panel);border:1px solid var(--line2)}
+.triad span{font-size:10px;letter-spacing:.18em;color:var(--ember)}
+.triad p{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.combat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.combat div{padding:14px 16px;background:var(--panel);border-left:1px solid var(--line)}
+.combat span{font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.combat p{margin-top:5px;font-size:12.5px;color:var(--bone)}
+.stats{display:grid;gap:10px}
+.stat{display:grid;grid-template-columns:80px 1fr 54px;gap:14px;align-items:center;font-size:11px;color:var(--muted)}
+.stat .bar{height:3px;background:rgba(233,228,216,.1);position:relative;overflow:hidden}
+.stat .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--ember),#ffb27a)}
+.stat b{font-family:var(--serif);font-weight:400;font-size:12px;color:var(--bone);text-align:right}
+.core-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.core-card{padding:20px;background:linear-gradient(135deg,rgba(255,122,61,.09),transparent 70%);border:1px solid rgba(255,122,61,.28)}
+.core-card span{font-size:10px;letter-spacing:.18em;color:var(--ember)}
+.core-card h4{margin-top:8px;font-family:var(--serif);font-size:18px}
+.core-card p{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.skills{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:56px}
+.skill{background:var(--panel);border:1px solid var(--line2);border-top:2px solid var(--sc,var(--line));padding:20px 18px;position:relative}
+.skill h4{font-family:var(--serif);font-size:20px;letter-spacing:.1em}
+.skill .sen{font-size:9px;letter-spacing:.24em;color:var(--dim);margin-top:3px}
+.skill ul{margin-top:18px;display:grid;gap:10px}
+.skill li{list-style:none;font-size:11.5px;color:var(--muted);line-height:1.55;display:grid;grid-template-columns:26px 1fr;gap:8px}
+.skill li b{font-family:var(--serif);font-weight:400;font-size:10px;color:var(--sc)}
+.ult{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:28px 30px;background:linear-gradient(120deg,rgba(255,122,61,.13),rgba(255,122,61,.03) 55%,transparent);border:1px solid rgba(255,122,61,.35)}
+.ult .un{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.08em;white-space:nowrap}
+.ult .un small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.26em;color:var(--ember);margin-top:6px}
+.ult p{font-size:13px;color:var(--muted);line-height:1.8}
+.ult p b{color:var(--bone);font-weight:500}
+.gear{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.gear div{padding:22px 18px 10px;border-right:1px solid var(--line2);position:relative}
+.gear div:last-child{border-right:0}
+.gear div::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--dim);border-radius:50%}
+.gear div:last-child::before{background:var(--ember);box-shadow:0 0 10px rgba(255,122,61,.6)}
+.gear span{font-size:9.5px;letter-spacing:.16em;color:var(--dim)}
+.gear h5{font-family:var(--serif);font-size:16px;margin-top:8px;font-weight:600}
+.gear p{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.65}
+.sheet{margin-top:56px;border:1px solid var(--line);background:#0b0d0f;padding:10px}
+.sheet img{width:100%}
+.sheet figcaption{margin-top:10px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.lines{margin-top:40px;display:grid;gap:10px;padding:22px;background:#0a0d10;border:1px solid var(--line2);font-family:var(--serif);font-size:13px;color:var(--muted)}
+.lines div{display:grid;grid-template-columns:54px 1fr;gap:14px}
+.lines b{font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:var(--ember);padding-top:5px;font-weight:400}
+
+/* ---------- bestiary ---------- */
+.bestiary-top{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.counts span{padding:5px 12px;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+.counts span b{color:var(--bone);font-weight:500;font-family:var(--serif)}
+.toolbar{position:sticky;top:62px;z-index:30;background:rgba(8,9,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;font-size:11px;border:1px solid var(--line);color:var(--muted);background:transparent;cursor:pointer;transition:.18s;letter-spacing:.04em}
+.chip:hover{border-color:rgba(233,228,216,.36);color:var(--bone)}
+.chip.on{background:var(--ember);border-color:var(--ember);color:#0a0a0a}
+.chip.zonechip.on{background:transparent;border-color:var(--ember);color:var(--ember)}
+.tool-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.search{background:var(--panel);border:1px solid var(--line);padding:7px 12px;font-size:11.5px;width:190px;color:var(--bone);outline:none}
+.search::placeholder{color:var(--dim)}
+.search:focus{border-color:rgba(255,122,61,.45)}
+select.sort{background:var(--panel);border:1px solid var(--line);padding:7px 10px;font-size:11px;color:var(--muted);outline:none}
+.zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.zcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);padding:20px 20px 18px;cursor:pointer;position:relative;transition:.22s;display:flex;flex-direction:column}
+.zcard:hover{border-color:rgba(233,228,216,.34);transform:translateY(-3px);background:linear-gradient(180deg,#191f26,var(--panel))}
+.zcard.elite{border-left:2px solid var(--cold)}
+.zcard.boss{border-left:2px solid var(--ember);border-top:1px solid rgba(255,122,61,.22);background:linear-gradient(160deg,rgba(255,122,61,.08),var(--panel) 55%)}
+.zcard.boss h4{font-size:21px}
+.zcard .ztop{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.badge{font-size:9px;letter-spacing:.16em;padding:2px 7px;border:1px solid var(--line);color:var(--dim)}
+.badge.common{color:#a8b0a2}
+.badge.elite{color:var(--cold);border-color:rgba(111,211,232,.35)}
+.badge.boss{color:var(--ember);border-color:rgba(255,122,61,.4);background:rgba(255,122,61,.08)}
+.zone-tag{font-size:9.5px;letter-spacing:.12em;color:var(--dim)}
+.threat{margin-left:auto;display:flex;gap:3px}
+.threat i{width:6px;height:6px;background:rgba(233,228,216,.16)}
+.threat i.f{background:var(--ember)}
+.zcard h4{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.03em;line-height:1.35}
+.zcard h4 em{display:block;font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:var(--dim);margin-top:4px}
+.zrole{margin-top:10px;font-size:11px;color:var(--ember)}
+.statrow{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.statrow div{padding:8px 7px 8px 0}
+.statrow span{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--dim)}
+.statrow b{font-family:var(--serif);font-size:13px;font-weight:600}
+.abil{margin-top:14px;display:grid;gap:7px}
+.abil li{list-style:none;font-size:11px;color:var(--muted);line-height:1.6;display:grid;grid-template-columns:14px 1fr;gap:6px}
+.abil li b{color:var(--ember);font-weight:400}
+.kv{margin-top:9px;display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:11px;line-height:1.6}
+.kv span{font-size:9.5px;letter-spacing:.12em;color:var(--dim);padding-top:2px}
+.kv p{color:var(--cold)}
+.kv.drop p{color:var(--acid)}
+.zlore{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(233,228,216,.12);font-family:var(--serif);font-size:12px;color:rgba(233,228,216,.6);line-height:1.7}
+.zvisual{margin-top:8px;font-size:10px;color:var(--dim);line-height:1.6}
+.zcard .open{margin-top:14px;font-size:9.5px;letter-spacing:.14em;color:var(--dim);display:flex;justify-content:space-between}
+.zcard .open b{color:var(--ember);font-weight:400}
+.empty{padding:60px 0;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.1em;display:none}
+
+/* ---------- loop ---------- */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:46px}
+.loop .step{padding:26px 22px;border-right:1px solid var(--line2);position:relative;background:var(--panel)}
+.loop .step:last-child{border-right:0}
+.loop .step .n{font-family:var(--serif);font-size:34px;color:rgba(233,228,216,.16);line-height:1}
+.loop .step h4{font-family:var(--serif);font-size:19px;margin-top:10px}
+.loop .step .t{font-size:9.5px;letter-spacing:.18em;color:var(--ember);margin-top:4px}
+.loop .step p{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+.loop .step::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;color:var(--ember);font-size:12px;background:var(--bg);padding:3px 0}
+.loop .step:last-child::after{content:"↺"}
+.ress{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:46px}
+.res{padding:18px 14px;background:var(--panel);border:1px solid var(--line2)}
+.res span{font-size:10px;letter-spacing:.14em;color:var(--ember)}
+.res h5{font-family:var(--serif);font-size:15px;margin-top:8px}
+.res p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:46px}
+.fac div{padding:18px;background:var(--panel);border:1px solid var(--line2);display:grid;grid-template-columns:1fr auto;gap:10px}
+.fac h5{font-family:var(--serif);font-size:15px}
+.fac span{font-size:9px;letter-spacing:.1em;color:var(--dim);align-self:start;padding-top:4px}
+.fac p{grid-column:1/-1;font-size:11.5px;color:var(--muted);line-height:1.65}
+.sys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:46px}
+.sys div{padding:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border-top:2px solid var(--lc,var(--line))}
+.sys h5{font-family:var(--serif);font-size:16px}
+.sys p{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.sys small{display:block;margin-top:10px;font-size:9.5px;letter-spacing:.1em;color:var(--lc)}
+table.campaign{width:100%;border-collapse:collapse;font-size:12px}
+.campaign th{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:9.5px;letter-spacing:.18em;color:var(--dim);font-weight:400}
+.campaign td{padding:14px;border-bottom:1px solid var(--line2);color:var(--muted);vertical-align:top}
+.campaign td b{color:var(--bone);font-family:var(--serif);font-weight:600}
+.campaign tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ---------- production ---------- */
+.prod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px}
+.map-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.map-table th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.14em;color:var(--dim);font-weight:400}
+.map-table td{padding:10px;border-bottom:1px solid var(--line2);color:var(--muted);vertical-align:top}
+.map-table td code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--cold)}
+.map-table td em{font-style:normal;color:var(--bone)}
+.steps{counter-reset:s}
+.steps li{list-style:none;padding:14px 0 14px 40px;border-bottom:1px solid var(--line2);position:relative;font-size:12.5px;color:var(--muted);line-height:1.7}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:var(--serif);font-size:12px;color:var(--ember)}
+.steps li b{color:var(--bone);font-weight:500;display:block;margin-bottom:3px}
+.tree{background:#0a0d10;border:1px solid var(--line2);padding:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.9;color:var(--muted);white-space:pre;overflow-x:auto}
+.tree b{color:var(--bone);font-weight:400}
+.tree i{color:var(--dim);font-style:normal}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(4,5,6,.82);backdrop-filter:blur(8px);display:none;padding:40px 20px;overflow-y:auto}
+.overlay.on{display:block}
+.modal{max-width:760px;margin:0 auto;background:linear-gradient(180deg,#151a20,#0e1114);border:1px solid rgba(233,228,216,.2);padding:34px;position:relative;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+.modal .close{position:absolute;right:16px;top:14px;width:30px;height:30px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+.modal .close:hover{color:var(--bone);border-color:rgba(233,228,216,.4)}
+.mtop{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.modal h2{font-family:var(--serif);font-weight:900;font-size:34px;letter-spacing:.04em;line-height:1.2}
+.modal .men{font-size:10px;letter-spacing:.3em;color:var(--dim);margin-top:6px}
+.mstats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0;padding:12px 0}
+.mstats div span{display:block;font-size:9px;letter-spacing:.14em;color:var(--dim)}
+.mstats div b{font-family:var(--serif);font-size:17px}
+.mblock{margin-top:20px}
+.mblock h3{font-size:10px;letter-spacing:.2em;color:var(--ember);margin-bottom:8px}
+.mblock ul{display:grid;gap:7px}
+.mblock li{list-style:none;font-size:12.5px;color:var(--muted);line-height:1.7;display:grid;grid-template-columns:14px 1fr;gap:8px}
+.mblock li b{color:var(--ember);font-weight:400}
+.mblock p{font-size:12.5px;color:var(--muted);line-height:1.75}
+.mimg{margin-top:20px;border:1px solid var(--line);padding:6px;background:#0a0c0e}
+.mimg img{width:100%;max-height:440px;object-fit:cover;object-position:center 22%}
+
+/* ---------- footer ---------- */
+footer{margin-top:120px;border-top:1px solid var(--line);padding:48px 0 64px}
+.foot{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+.foot h3{font-family:var(--serif);font-size:22px;letter-spacing:.08em}
+.foot p{font-size:11px;color:var(--dim);margin-top:6px;letter-spacing:.06em}
+.foot .right{font-size:10px;letter-spacing:.18em;color:var(--dim);text-align:right}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  .name-grid,.mech-grid{grid-template-columns:repeat(2,1fr)}
+  .zone-grid,.zgrid{grid-template-columns:repeat(2,1fr)}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .gear{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{gap:40px}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero{padding-top:40px;min-height:0}
+  .hero-grid,.world-split,.hero-sec .split,.prod{grid-template-columns:1fr;gap:36px}
+  .hero-meta{grid-template-columns:repeat(2,1fr)}
+  .p-hero{position:static}
+  .loop,.ress,.sys{grid-template-columns:repeat(2,1fr)}
+  .fac{grid-template-columns:repeat(2,1fr)}
+  .zcard.boss{grid-column:span 1}
+  .vertical{display:none}
+}
+@media(max-width:640px){
+  .wrap,.nav-inner,.foot{padding-left:18px;padding-right:18px}
+  .sec{padding-top:84px}
+  .name-grid,.mech-grid,.zone-grid,.zgrid,.skills,.gear,.triad,.combat,.core-row,.ress,.sys,.fac{grid-template-columns:1fr}
+  .hero-meta{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:52px}
+  .poster-frame img{height:auto;aspect-ratio:3/4}
+  .sec-head{flex-wrap:wrap;gap:10px}
+  .sec-en{margin-left:0;width:100%}
+  .toolbar{position:static}
+  .tool-right{margin-left:0;width:100%}
+  .search{flex:1;width:auto}
+  .loop .step::after{display:none}
+  .modal{padding:24px}
+  .mstats{grid-template-columns:repeat(3,1fr);gap:10px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span><strong>余烬守望</strong><em>EMBERLINE</em></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#naming">命名</a>
+      <a href="#world">世界观</a>
+      <a href="#protagonist">主角</a>
+      <a href="#bestiary">感染者图鉴</a>
+      <a href="#loop">玩法循环</a>
+      <a href="#production">落地</a>
+    </div>
+    <div class="nav-meta">设定稿 V1.0 · 2026.11</div>
+  </div>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">末日生存 · 昼夜据点防守 · 30 天战役</div>
+        <h1>余烬守望</h1>
+        <div class="hero-en">E M B E R L I N E</div>
+        <div class="hero-sub">末日第七夜，别关灯。</div>
+        <p class="hero-lead">白天在废墟里捡回一小时的燃料，夜晚用那一个小时的光，守住一整座城。你烧掉的每一具尸体，都会变成今晚的亮度。</p>
+        <div class="hero-meta">
+          <div><span>类型</span><strong>生存 / 塔防射击</strong></div>
+          <div><span>视角</span><strong>俯视 2.5D</strong></div>
+          <div><span>单局</span><strong>昼 8′ + 夜 5′</strong></div>
+          <div><span>战役</span><strong>30 天 · 6 区</strong></div>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><b>01</b><p><strong>光即防线。</strong>持续强光让病毒结晶失活，灯塔照到的地方才是安全区。</p></div>
+          <div class="pillar"><b>02</b><p><strong>火即资源。</strong>焚烧感染者才能提取余烬，杀得越多，夜里越亮。</p></div>
+          <div class="pillar"><b>03</b><p><strong>职业记忆。</strong>感染者重复生前的工作动作，每种职业都是一套可读的战术语言。</p></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="poster-frame"><img src="assets/web/kv_poster.jpg" alt="余烬守望 主视觉"></div>
+        <div class="poster-cap"><span>KEY VISUAL / 主视觉</span><span>EMBERLINE 01</span></div>
+        <div class="vertical">DESIGN BIBLE · SHEN YAN · 48 INFECTED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NAMING ================= -->
+<section id="naming" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 / NAMING</div>
+      <div><div class="sec-title">八条备选，一个主推</div><div class="sec-lead">命名要同时说清三件事：还剩什么、你每晚在做什么、这游戏和满屏廉价丧尸有什么区别。</div></div>
+      <div class="sec-en">PROJECT NAME</div>
+    </div>
+    <div class="name-grid" id="nameGrid"></div>
+  </div>
+</section>
+
+<!-- ================= WORLD ================= -->
+<section id="world" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 / WORLD</div>
+      <div><div class="sec-title">光守住边界，火烧出燃料</div><div class="sec-lead">一套能解释全部玩法的世界观：为什么怕光、为什么要烧尸体、为什么僵尸还在上班。</div></div>
+      <div class="sec-en">WORLD &amp; RULES</div>
+    </div>
+    <div class="mech-grid" id="mechGrid"></div>
+    <div class="world-split">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px">OUTBREAK TIMELINE / 爆发时间线</div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px">SIX ZONES / 六个区域</div>
+        <div class="zone-grid" id="zoneGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROTAGONIST ================= -->
+<section id="protagonist" class="sec hero-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 / PROTAGONIST</div>
+      <div><div class="sec-title">沈砚 · 灯芯</div><div class="sec-lead">一个靠“保持信号”活着的人。他的强大来自设备，他的弱点也来自设备——以及他不肯关掉的那盏灯。</div></div>
+      <div class="sec-en">THE WICK</div>
+    </div>
+    <div class="split">
+      <aside class="p-hero">
+        <figure>
+          <img src="assets/web/hero_key.jpg" alt="沈砚 立绘">
+          <figcaption><span>CHARACTER KEY / 立绘</span><span>WICK · 33</span></figcaption>
+        </figure>
+        <div class="palette" id="palette"></div>
+      </aside>
+      <div>
+        <div class="p-name"><h2>沈砚</h2><div class="alias">代号 · 灯芯 / WICK</div></div>
+        <div class="p-meta">33 岁 · 183cm · 城市应急通信工程师（前消防通信员）· 中距离控场 / 光源指挥</div>
+        <div class="p-quote">「别关灯。」<span>—— D0 那晚，妹妹沈星发来的最后一条 11 秒语音</span></div>
+        <div class="blk">
+          <h3>外形与识别点 <b>APPEARANCE</b></h3>
+          <ul class="appear" id="appearance"></ul>
+          <p style="margin-top:16px;font-size:12.5px;color:var(--dim);line-height:1.8">剪影策略：<span id="silhouette" style="color:var(--bone)"></span></p>
+        </div>
+        <div class="blk">
+          <h3>性格 · 缺陷 · 动机 <b>INNER</b></h3>
+          <div class="triad" id="triad"></div>
+        </div>
+        <div class="blk">
+          <h3>战斗方式 <b>COMBAT</b></h3>
+          <div class="combat" id="combat"></div>
+        </div>
+        <div class="blk">
+          <h3>基础数值 <b>STATS</b></h3>
+          <div class="stats" id="stats"></div>
+          <div class="core-row" id="coreRow"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills" id="skills"></div>
+    <div class="ult" id="ult"></div>
+    <div class="gear" id="gear"></div>
+    <figure class="sheet">
+      <img src="assets/web/hero_sheet.jpg" alt="沈砚 三视图与装备">
+      <figcaption><span>三视图 · 装备拆解 / TURNAROUND</span><span>统一脚底基线 · 装备平铺</span></figcaption>
+    </figure>
+    <div class="lines" id="lines"></div>
+  </div>
+</section>
+
+<!-- ================= BESTIARY ================= -->
+<section id="bestiary" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 / BESTIARY</div>
+      <div><div class="sec-title">48 个还在上班的人</div><div class="sec-lead">每个感染者都是一段被病毒卡住的生活。读得懂他们的职业，就看得懂他们的攻击。</div></div>
+      <div class="sec-en">INFECTED INDEX</div>
+    </div>
+    <div class="bestiary-top">
+      <div class="counts">
+        <span>普通 <b>36</b></span>
+        <span>精英 <b>6</b></span>
+        <span>BOSS <b>6</b></span>
+        <span>区域 <b>6</b></span>
+        <span>总计 <b>48</b></span>
+      </div>
+      <div class="counts"><span id="shownCount">显示 <b>48</b> / 48</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="tierChips">
+        <button class="chip on" data-tier="all">全部</button>
+        <button class="chip" data-tier="common">普通</button>
+        <button class="chip" data-tier="elite">精英</button>
+        <button class="chip" data-tier="boss">BOSS</button>
+      </div>
+      <div class="chips" id="zoneChips"></div>
+      <div class="tool-right">
+        <input class="search" id="search" placeholder="搜索名称 / 机制 / 掉落">
+        <select class="sort" id="sort">
+          <option value="default">默认顺序</option>
+          <option value="threat">威胁降序</option>
+          <option value="hp">血量降序</option>
+        </select>
+      </div>
+    </div>
+    <div class="zgrid" id="zgrid"></div>
+    <div class="empty" id="empty">没有匹配的感染者。换个关键词，或切回「全部」。</div>
+  </div>
+</section>
+
+<!-- ================= LOOP ================= -->
+<section id="loop" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 / LOOP</div>
+      <div><div class="sec-title">白天一小时，夜里一整城</div><div class="sec-lead">把“搜刮—建设—守城—收割”压成一个 13 分钟的循环，每 5 天换一次地图规则。</div></div>
+      <div class="sec-en">CORE LOOP</div>
+    </div>
+    <div class="loop">
+      <div class="step"><div class="n">01</div><h4>白天 · 搜刮</h4><div class="t">08:00 — 16:00 / 8 分钟</div><p>进街区找余烬、废铁、药品、罐头。背包只有 6 格，每一次取舍都在决定今晚能亮多久。</p></div>
+      <div class="step"><div class="n">02</div><h4>黄昏 · 建设</h4><div class="t">16:00 — 19:00 / 3 分钟</div><p>布灯塔、拉电网、修路障。位置比数量重要：灯照到的地方，才是你要守的地方。</p></div>
+      <div class="step"><div class="n">03</div><h4>夜晚 · 守城</h4><div class="t">19:00 — 04:00 / 5 分钟</div><p>三波尸潮 + 一只区域 Boss。省电还是省命，每一秒都在做选择。</p></div>
+      <div class="step"><div class="n">04</div><h4>黎明 · 收割</h4><div class="t">04:00 — 08:00 / 2 分钟</div><p>焚烧战场，回收余烬与掉落。天亮之前，把今晚烧掉的东西捡回来。</p></div>
+    </div>
+    <div class="ress" id="resGrid"></div>
+    <div class="eyebrow" style="margin-bottom:16px">BASE / 据点设施</div>
+    <div class="fac" id="facGrid"></div>
+    <div class="eyebrow" style="margin-bottom:16px">SYSTEMS / 四套压力系统</div>
+    <div class="sys" id="sysGrid"></div>
+    <div class="eyebrow" style="margin-bottom:16px">30-DAY CAMPAIGN / 战役节奏</div>
+    <table class="campaign">
+      <thead><tr><th>阶段</th><th>区域</th><th>区域 BOSS</th><th>核心目标</th><th>新增机制</th></tr></thead>
+      <tbody id="campaignBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= PRODUCTION ================= -->
+<section id="production" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 / PRODUCTION</div>
+      <div><div class="sec-title">怎么接进你现有的游戏</div><div class="sec-lead">数据已经按你 index 8.html 的字段习惯整理好，可以直接换皮，也可以只取其中一区做原型。</div></div>
+      <div class="sec-en">IMPLEMENTATION</div>
+    </div>
+    <div class="prod">
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px">SCHEMA MAPPING / 字段映射</div>
+        <table class="map-table">
+          <thead><tr><th>新字段</th><th>含义</th><th>现有 index 8.html 对应</th></tr></thead>
+          <tbody>
+            <tr><td><code>hp / spd / dmg / xp</code></td><td>血量 / 速度 / 伤害 / 经验</td><td><em>ZOMBIE_CATALOG</em> 同名键</td></tr>
+            <tr><td><code>armor</code></td><td>护甲减伤层数</td><td>现为 <em>behavior:'armor'</em> 布尔，建议改成数值</td></tr>
+            <tr><td><code>abilities[]</code></td><td>可读的行为机制</td><td>现为 <em>behavior</em> 单值，建议拆成机制数组</td></tr>
+            <tr><td><code>weak / drop</code></td><td>弱点 / 掉落</td><td>新增；接 Upgrade 池做克制</td></tr>
+            <tr><td><code>tier</code></td><td>common / elite / boss</td><td><em>ZOMBIE_CATALOG</em> 与 <em>BOSS_CATALOG</em> 合并</td></tr>
+            <tr><td><code>zone</td><td>区域归属</td><td>现为 <em>minStage</em>，可映射为 5 关一区</td></tr>
+            <tr><td><code>visual</code></td><td>美术关键字</td><td>喂给 Canvas 绘制函数或换成立绘</td></tr>
+          </tbody>
+        </table>
+        <div class="eyebrow" style="margin:28px 0 12px">BUILD ORDER / 建议顺序</div>
+        <ul class="steps">
+          <li><b>先做一区，不要做 48 个。</b>用「废弃高速」8 只 + 主角基础套件，跑通 5 天循环，测“省电还是省命”这个决策是否成立。</li>
+          <li><b>把 armor 改成数值，把 behavior 拆成 abilities。</b>这是 48 只僵尸能共存而不互相覆盖的前提。</li>
+          <li><b>加一条“光源”状态。</b>所有感染者对光的反应统一走一个 debuff，比每只单独写 AI 便宜得多。</li>
+          <li><b>BOSS 用“阶段数组”而不是 if-else。</b>每个阶段一组技能 + 一个地形改动，复用同一套弹幕/召唤组件。</li>
+          <li><b>最后再接美术。</b>先用现有 Canvas 色块验证手感，立绘只替换 Boss 与主角，成本最低。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px">FILE TREE / 目录</div>
+        <div class="tree"><b>余烬守望_EMBERLINE/</b>
+├─ <b>余烬守望_设定集.html</b>   <i>← 本页</i>
+├─ README.md                <i>项目说明</i>
+├─ assets/
+│   ├─ web/                 <i>网页用压缩图</i>
+│   └─ *.png                <i>原始立绘 / 场景稿</i>
+├─ 数据/
+│   └─ zombies.json         <i>48 只 · 可直接读取</i>
+└─ 设计稿/
+    └─ 设定集模板.html      <i>改文案后重生成</i></div>
+        <div class="eyebrow" style="margin:28px 0 12px">FROM 4.0 / 从现版本继承</div>
+        <div class="fac" style="grid-template-columns:1fr;margin-bottom:0">
+          <div><h5>职业梗图鉴</h5><span>KEEP</span><p>保留“社畜、锥头、道士、小丑”这种一眼能读懂的读法，把 20 只扩到 36 只，每只多一条可被打断的机制。</p></div>
+          <div><h5>五大流派</h5><span>REWORK</span><p>散弹 / 雷霆 / 极寒 / 机甲 / 旋风，改成灯火 / 电弧 / 工事 / 补给 / 守夜——从“武器词条”升级为“生存分工”。</p></div>
+          <div><h5>十段升级 + Boss 弹幕</h5><span>KEEP</span><p>节奏不变：每 30 秒做一次构筑选择；BOSS 从单形态改成三阶段 + 一次地形改动。</p></div>
+          <div><h5>四位英雄 → 据点干员</h5><span>REUSE</span><p>雷诺、绯红、特斯拉、零度保留为可招募 NPC，各有据点职能；玩家主控换成沈砚，身份从“士兵”变成“通信员”。</p></div>
+        </div>
+        <div class="eyebrow" style="margin:28px 0 12px">ART NOTES / 美术基调</div>
+        <div class="sync" style="display:grid;gap:10px">
+          <div class="res" style="border-left:2px solid var(--ember)"><h5>冷青 + 余烬橙</h5><p>环境永远冷、脏、低饱和；唯一的高饱和光源来自火与灯。玩家一眼就能看出“哪里是安全的”。</p></div>
+          <div class="res" style="border-left:2px solid var(--cold)"><h5>职业剪影优先</h5><p>每个感染者的轮廓必须能用一句话描述（锥桶头、白纱、气瓶、六条腿），缩小到 64px 仍可辨认。</p></div>
+          <div class="res" style="border-left:2px solid var(--acid)"><h5>克制血腥</h5><p>用体态、服装、职业道具制造不适，而不是靠脏器。这样能过审，也能让“他们曾经是人”这件事更成立。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h3>余烬守望 · EMBERLINE</h3>
+      <p>末日第七夜 / 设定稿 V1.0 / 2026.11.29</p>
+    </div>
+    <div class="right">48 INFECTED · 6 ZONES · 30 DAYS<br>BUILT FOR THE LAST LIGHT</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close" id="closeBtn">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"meta":{"project":"余烬守望","en":"EMBERLINE","subtitle":"末日第七夜","genre":"末日生存 / 昼夜循环据点防守 / 俯视角射击","version":"1.0 设定稿","updated":"2026-11-29","oneLine":"白天在废墟里捡回一小时的燃料，夜晚用那一个小时的光，守住一整座城。","designPillars":["光即防线：持续强光让病毒结晶失活，灯塔照到的地方才是安全区","火即资源：焚烧感染者尸体才能提取余烬，杀得越多，夜里越亮","职业记忆：感染者会重复生前的工作动作，每一种职业都是一套可读的战术语言"]},"lore":{"virus":"灰烬病毒 X-7","origin":"江城生物安全研究所第四层，一个本该被销毁的样本在停电的 11 分钟里泄漏。","mechanism":"病毒沿骨髓与神经末梢改写宿主，保留肌肉记忆与职业动作，抹掉判断与痛觉。宿主会一遍遍重复生前的事：收费、指挥、手术、唱歌。","light":"病毒结晶对持续强光敏感。被灯塔直射 3 秒以上，结晶失活，宿主行动迟滞；这也是人类唯一守得住的规则。","ember":"感染者体内的结晶在高温焚烧时释放高密度能量，冷却后凝成琥珀色颗粒——余烬。它是这个世界唯一还在稳定供能的燃料。","timeline":[{"d":"D0","t":"研究所停电 11 分钟，X-7 样本泄漏"},{"d":"D1","t":"江城三区封锁失败，高速出现第一批'回头走路的人'"},{"d":"D3","t":"地铁全网停运，地下成为最大的孵化场"},{"d":"D7","t":"临时收容点（市三院）崩溃，医护首先异化"},{"d":"D16","t":"化工园区泄漏，毒雾让感染体获得第二形态"},{"d":"D23","t":"血月，跨江大桥失守，江南岸彻底断联"},{"d":"D29","t":"信号塔收到一段 11 秒的语音，来自研究所地下四层"}]},"naming":{"recommended":"余烬守望","en":"EMBERLINE","sub":"末日第七夜","why":"「余烬」把资源、火、希望压进两个字；「守望」定义了玩家一整夜的动作。中英双名都能直接做 Logo，缩写 EL 也适合做 UI 水印。","candidates":[{"name":"余烬守望","en":"EMBERLINE","note":"主推。资源+动作双关，气质冷静，不像廉价丧尸手游。"},{"name":"第七夜","en":"SEVEN NIGHTS","note":"主打 7 天一轮的节奏感，适合做赛季制。"},{"name":"长夜灯塔","en":"LONGNIGHT BEACON","note":"画面感最强，适合做副标题或资料片。"},{"name":"灰烬纪元","en":"ASH ERA","note":"世界观向，适合做系列总名。"},{"name":"尸潮残响","en":"ECHO OF THE HORDE","note":"继承你现有《向尸潮开炮》的辨识度，老玩家一眼认得出。"},{"name":"废土夜巡","en":"NIGHT PATROL","note":"动作向，偏硬核，适合做小体量 Roguelite。"},{"name":"锈夜","en":"RUSTNIGHT","note":"两个字的冷硬气质，适合发行时做主标题。"},{"name":"末路灯语","en":"LAST SIGNAL","note":"文气最重，适合剧情向，和主角'通信工程师'身份强绑定。"}]},"protagonist":{"name":"沈砚","code":"灯芯","en":"WICK","age":33,"height":"183cm","job":"城市应急通信工程师（前消防通信员）","role":"中距离控场 / 光源指挥","tagline":"别关灯。","palette":[{"name":"炭黑","hex":"#1B232B","use":"长风衣 / 剪影主色"},{"name":"灰白","hex":"#E8E3D6","use":"内衬 / 高领 / 绷带"},{"name":"余烬橙","hex":"#FF7A3D","use":"灯光 / 感染纹路 / 强调"},{"name":"冷青","hex":"#6FD3E8","use":"电弧 / 屏幕 / 次要光"}],"appearance":["瘦高、肩窄、常年弓着背检查设备，站着时重心偏低，像随时要蹲下去接线。","短发，右鬓有一撮被灰烬染白；左眉一道旧疤，是 D1 在信号塔上被碎片划的。","深灰防水长风衣（消防内衬改的），高领拉到下巴，袖口用绝缘胶带缠了三圈。","左臂绑着一条褪色的红布——妹妹的发带。右腿外侧一块自制护膝，用消防头盔的碎片焊的。","背后是「灯塔」：一个 40cm 的便携探照灯 + 两块并联蓄电池，灯罩上有手刻的刻度。","腰后挂一把信号枪，手里是改装的电弧步枪「守夜人-Ⅰ」，枪管上缠着一圈铜线。"],"silhouette":"高领 + 背后圆形灯罩 + 左臂红布条，三个识别点在任何光照下都能读出来。","personality":["沉默，习惯先检查设备再回答人。","把每个幸存者当成'待接入的信号'：先确认频率，再谈信任。","不擅长安慰，但会记得每个人最后一次说话的频道号。"],"flaw":"无法接受'放弃'这个选项。为了多救一个人，他会把整座据点的电耗光——这是他最像感染者的地方。","motive":"D0 那晚，妹妹沈星（24 岁，研究所实习生）发来最后一条 11 秒语音：「哥，别关灯。」信号来自地下四层。他把整座城的灯都点亮，只为让她看得见回家的路。","combat":{"style":"中距离压制，靠光而不是靠枪。先照亮，再决定打哪里。","weapon":"电弧步枪「守夜人-Ⅰ」：单发偏低伤，但可过载成链弧；弹匣是改装的电池组。","tool":"便携灯塔：可插地、可背负、可接入据点电网。照射范围即安全区。","melee":"枪托推击，只能击退，不能击杀——他清楚自己不是近战的料。"},"stats":{"hp":100,"stamina":100,"moveSpeed":100,"carry":6,"lightRange":260},"passive":{"name":"守夜人","text":"站在自己光源 3 米内时，换弹速度 +25%，感染值增长速度 -40%。"},"core":{"name":"余烬","text":"焚烧感染者尸体可获得余烬。余烬是灯塔、电网、炮塔的唯一燃料。白天收集，夜晚燃烧。"},"skills":[{"branch":"灯火","color":"#FF7A3D","nodes":[{"lv":1,"name":"点火","text":"射击附带 8% 概率点燃，点燃目标死亡后额外掉落 1 余烬"},{"lv":2,"name":"扫灯","text":"灯塔可左右扫射，被扫到的感染者减速 40%，持续 2 秒"},{"lv":3,"name":"灯阵","text":"可同时布置 2 座灯塔，范围重叠区伤害 +30%"},{"lv":4,"name":"燃城","text":"终极节点：点燃地面形成火线，火线沿地形蔓延 6 米"}]},{"branch":"电弧","color":"#6FD3E8","nodes":[{"lv":1,"name":"过载","text":"长按射击蓄力，单发伤害 ×2.4，消耗 3 倍电量"},{"lv":2,"name":"链弧","text":"命中后跳跃至最近目标，最多 3 跳"},{"lv":3,"name":"导电地面","text":"潮湿/金属地面上的电弧范围 +60%"},{"lv":4,"name":"磁暴","text":"终极节点：以自身为圆心放电，瘫痪机械类感染体 4 秒"}]},{"branch":"工事","color":"#C9B48A","nodes":[{"lv":1,"name":"路障","text":"可搭建 2 段可修复路障，感染者拆墙需 4 秒"},{"lv":2,"name":"绊线","text":"布置绊雷，触发后击倒小型感染体"},{"lv":3,"name":"自动弩","text":"部署自动弩塔，优先攻击最近目标"},{"lv":4,"name":"电网","text":"终极节点：路障通电，接触者持续触电并减速"}]},{"branch":"补给","color":"#8FA88B","nodes":[{"lv":1,"name":"拆解","text":"拆解尸体获得废铁的概率 +30%"},{"lv":2,"name":"配给","text":"据点每人每日多产出 1 份罐头"},{"lv":3,"name":"急救","text":"医疗台可压制感染值，每日 2 次"},{"lv":4,"name":"空投","text":"终极节点：信号枪呼叫一次补给，坐标由灯塔标记"}]},{"branch":"守夜","color":"#7A8FA6","nodes":[{"lv":1,"name":"轻装","text":"移动速度 +12%，翻滚消耗体力 -20%"},{"lv":2,"name":"夜视","text":"黑暗环境视野 +40%，可看见感染体轮廓"},{"lv":3,"name":"屏息","text":"静止 3 秒后不被嗅觉类感染体发现"},{"lv":4,"name":"最后一班","text":"终极节点：生命归零时保留 1 点体力，10 秒内不会被击倒（每日 1 次）"}]}],"ultimate":{"name":"长夜灯塔","text":"展开灯塔全功率照射 15 秒：全屏感染者被点燃并减速 50%，范围内友军获得「归航」——移动速度 +20%，感染值停止增长。","cd":90},"gear":[{"tier":"D1–D5","name":"电工包","note":"民用头灯 + 绝缘手套，光只有 3 米"},{"tier":"D6–D10","name":"背负式灯塔","note":"两块电池并联，第一次能照亮一个站台"},{"tier":"D11–D15","name":"双光源","note":"主灯 + 手持副灯，可交叉照射"},{"tier":"D16–D22","name":"接线者","note":"可接入据点电网，把整条街变成灯带"},{"tier":"D23–D30","name":"燃城者","note":"灯塔阵列 + 余烬外骨骼，走一路点一路"}],"lines":["（检查电量）……还剩 41%。够亮到天亮。","别关灯。关了，他们就分不清你和他们了。","我不是来救你的。我是来告诉你，往哪边跑有光。","（对着无线电）沈星，频道 7，我还在。"]},"zones":[{"id":"z1","name":"废弃高速","en":"DEAD HIGHWAY","day":"D1–D5","color":"#8FA36B","desc":"出城方向堵了 11 公里。车还是那些车，人已经不是那些人。晨雾里全是重复按喇叭的手。","hazard":"能见度低，车辆残骸阻挡走位"},{"id":"z2","name":"感染地铁","en":"INFECTED METRO","day":"D6–D10","color":"#5E7F96","desc":"全网停电，站台只剩应急红灯。任何一点声音，都会从隧道深处带回一整列人的脚步。","hazard":"黑暗，声音会引怪"},{"id":"z3","name":"末日医院","en":"FALLEN HOSPITAL","day":"D11–D15","color":"#6E9E86","desc":"收容点在第七夜崩溃。走廊里还挂着'今日已满'的牌子，护士仍在查房。","hazard":"麻醉气体残留，体力恢复减半"},{"id":"z4","name":"化工禁区","en":"CHEM ZONE","day":"D16–D22","color":"#A8B24A","desc":"泄漏的储罐把整片园区泡成黄绿色。这里的感染者不怕火，因为它们一直在烧。","hazard":"毒雾持续掉血，燃烧失效"},{"id":"z5","name":"血月大桥","en":"BLOODMOON BRIDGE","day":"D23–D28","color":"#B4574F","desc":"跨江大桥是南岸唯一的出口。血月那晚，桥上办过一场没有宾客的婚礼。","hazard":"强风影响弹道，桥索可被破坏"},{"id":"z6","name":"尸王母巢","en":"THE NEST","day":"D29–D30","color":"#C08A4A","desc":"研究所地下四层。培养槽、菌毯、和一段重复播放了 29 天的 11 秒语音。","hazard":"菌毯减速，尸核提供护盾"}],"zombies":[{"id":"z01","name":"收费亭僵工","en":"Toll Dead","zone":"z1","tier":"common","role":"堵路 / 击退","hp":70,"spd":30,"dmg":14,"xp":8,"armor":1,"threat":1,"abilities":["长杆横扫：攻击距离比模型长 0.5 米","卡位：死亡后尸体仍阻挡通行 1 秒"],"weak":"绕后 / 点燃","drop":"硬币、ETC 卡（可换废铁）","lore":"他死前最后一个动作是伸手要钱。现在他只要命。","visual":"墨绿制服、反光背心、头顶嵌着岗亭玻璃碎片、右手一根长杆"},{"id":"z02","name":"长途司机尸","en":"Long-Haul","zone":"z1","tier":"common","role":"冲锋 / 破阵","hp":110,"spd":38,"dmg":24,"xp":10,"armor":1,"threat":2,"abilities":["直线冲锋：撞到墙或路障后硬直 2 秒","惯性：被击退距离减半"],"weak":"侧移躲冲锋 / 绊线","drop":"柴油、行车记录仪（情报）","lore":"他跑了 600 公里没睡，只差最后 3 公里到家。","visual":"油腻工装、反光条、脖子挂着裂开的工牌、双手保持握方向盘姿势"},{"id":"z03","name":"外卖骑手尸","en":"Last Order","zone":"z1","tier":"common","role":"高速游击","hp":62,"spd":58,"dmg":16,"xp":9,"armor":0,"threat":2,"abilities":["蛇形穿行：会绕开障碍与弹道","电池殉爆：死亡时原地爆炸，造成 20 点范围伤害"],"weak":"预判落点 / 远程点射","drop":"锂电池（余烬 +2）、未送达的餐盒","lore":"系统还在给他派单。他还在接。","visual":"黄色头盔、蓝色保温箱、膝盖磨破的护具、车灯还亮着"},{"id":"z04","name":"路锥工尸","en":"Conehead","zone":"z1","tier":"common","role":"重甲 / 推进","hp":150,"spd":32,"dmg":26,"xp":11,"armor":3,"threat":2,"abilities":["锥桶头槌：正面减伤 60%","不倒：免疫击退"],"weak":"燃烧 / 背后攻击","drop":"反光锥、沥青块","lore":"他在封路。封了 29 天，没人告诉他可以下班了。","visual":"橙色反光服、头顶交通锥、手里拎着一卷警戒带"},{"id":"z05","name":"拖车工尸","en":"Hooker","zone":"z1","tier":"common","role":"拉拽 / 控制","hp":120,"spd":36,"dmg":22,"xp":10,"armor":1,"threat":2,"abilities":["铁钩拉拽：把玩家或工事拖向自己","绞盘：被钩住时无法翻滚"],"weak":"打断手臂 / 侧向翻滚","drop":"钢索（工事材料）","lore":"他拖走过十二辆车。现在他在拖人。","visual":"沾油背带裤、单边手套、腰上缠着钢索、铁钩反光"},{"id":"z06","name":"交警尸","en":"Traffic Ghost","zone":"z1","tier":"common","role":"召唤 / 指挥","hp":90,"spd":34,"dmg":15,"xp":10,"armor":1,"threat":2,"abilities":["哨声：每 8 秒召唤 2 公里内 2–3 只普通尸","手势指挥：被召来的尸群移动 +20%"],"weak":"优先点杀 / 静音","drop":"哨子（可制作诱饵）","lore":"他还在指挥交通。只是现在，车流是逆行的。","visual":"荧光交警服、白手套、哨子咬在齿间、左手一直举着"},{"id":"z07","name":"安检员尸","en":"Scanner","zone":"z2","tier":"common","role":"盾卫 / 标记","hp":160,"spd":30,"dmg":20,"xp":12,"armor":3,"threat":3,"abilities":["探测器当盾：正面挡下 70% 远程伤害","扫描：被扫到后 4 秒内尸群向你聚拢"],"weak":"绕背 / 电磁瘫痪","drop":"安检机零件、对讲机","lore":"他拦下过无数个包。这次他拦的是你。","visual":"深蓝制服、白手套、胸前金属探测器、眼睛被安检灯照得发白"},{"id":"z08","name":"通勤白领尸","en":"Commuter","zone":"z2","tier":"common","role":"群涌","hp":95,"spd":40,"dmg":18,"xp":11,"armor":0,"threat":2,"abilities":["同频：3 只以上同时出现时速度 +25%","抓握：贴身后持续扣血"],"weak":"范围伤害 / 火线","drop":"门禁卡、咖啡券（无用品，可当引火物）","lore":"他们挤了十年早高峰，挤成了一个人。","visual":"皱衬衫、松开的领带、单边耳机、一只手还举着手机"},{"id":"z09","name":"地铁司机尸","en":"Night Driver","zone":"z2","tier":"common","role":"声呐 / 突进","hp":130,"spd":44,"dmg":26,"xp":12,"armor":1,"threat":3,"abilities":["声呐：黑暗中对移动目标定位，静止则丢失目标","关门突进：短距离冲刺 6 米"],"weak":"静止屏息 / 照亮","drop":"列车钥匙、手电","lore":"末班车没有终点站。他还在等发车信号。","visual":"深色司机制服、肩章、右手握着制动手柄、瞳孔完全白"},{"id":"z10","name":"站台卖唱尸","en":"Busker","zone":"z2","tier":"common","role":"控场 / 噪音","hp":85,"spd":32,"dmg":14,"xp":11,"armor":0,"threat":2,"abilities":["低频吟唱：范围内玩家准星抖动、移速 -20%","扩音：把仇恨传给半径 8 米内所有尸"],"weak":"远程爆头 / 耳塞（道具）","drop":"破音箱（可做诱饵）、吉他弦","lore":"他唱了一首没人听的歌，唱到嗓子烂掉。","visual":"破洞牛仔、吉他挂在胸前、下巴脱臼、眼睛闭着"},{"id":"z11","name":"隧道维修尸","en":"Ceiling Crawler","zone":"z2","tier":"common","role":"垂直伏击","hp":100,"spd":46,"dmg":28,"xp":12,"armor":0,"threat":3,"abilities":["天花板爬行：从上方突袭，落地前无脚步声","垂降：优先扑向光源"],"weak":"抬头观察 / 灯光预警","drop":"检修梯、螺栓","lore":"他在这条隧道修了二十年灯，现在他怕灯。","visual":"蓝色工装、安全绳、四肢反关节贴顶、头歪 90 度"},{"id":"z12","name":"逃票少年尸","en":"Fare Dodger","zone":"z2","tier":"common","role":"闪避 / 骚扰","hp":68,"spd":62,"dmg":15,"xp":10,"armor":0,"threat":2,"abilities":["翻滚闪避：30% 概率躲开单发子弹","钻闸：可穿过闸机与窄缝，玩家不能"],"weak":"霰弹 / 范围技","drop":"学生卡、硬币","lore":"他逃了三年票，这次终于不用逃了。","visual":"连帽卫衣、校服裤、单只耳机、脚上只剩一只鞋"},{"id":"z13","name":"急诊护士尸","en":"Night Shift","zone":"z3","tier":"common","role":"增益 / 续航","hp":110,"spd":38,"dmg":18,"xp":13,"armor":1,"threat":3,"abilities":["注射兴奋剂：给周围尸 +35% 攻速，持续 6 秒","查房：沿固定路线巡逻，不会追出楼层"],"weak":"优先击杀 / 断她路线","drop":"肾上腺素（可自用，有副作用）、针管","lore":"她的排班表还没走完。第七夜，她还在查房。","visual":"白护士服、沾血口罩、托盘里全是空针管、走路没有声音"},{"id":"z14","name":"麻醉师尸","en":"Anesthetist","zone":"z3","tier":"common","role":"视野压制","hp":105,"spd":36,"dmg":16,"xp":13,"armor":1,"threat":3,"abilities":["麻醉喷雾：命中后视野变暗、移速 -30%，持续 4 秒","面罩：免疫毒气与麻醉"],"weak":"远程 / 风扇吹散","drop":"麻醉气罐（可制作烟雾弹）","lore":"他让人睡过去的手艺，现在用在了所有人身上。","visual":"手术绿、口罩拉到眼睛下面、手持喷雾罐、另一只手数着数"},{"id":"z15","name":"主刀医生尸","en":"The Surgeon","zone":"z3","tier":"common","role":"精准突刺","hp":140,"spd":42,"dmg":32,"xp":14,"armor":1,"threat":3,"abilities":["骨锯三连：突刺-横切-下劈，第三段破防","无菌区：脚下地块会短暂变滑"],"weak":"打断起手 / 击退","drop":"骨锯（高价值废铁）、手术刀","lore":"他这辈子没做失败过一台手术。现在他只想做完最后一台。","visual":"手术服、头灯、手套上全是干涸的褐色、骨锯还在转"},{"id":"z16","name":"太平间管理员尸","en":"Cold Storage","zone":"z3","tier":"common","role":"召唤","hp":125,"spd":32,"dmg":20,"xp":14,"armor":2,"threat":3,"abilities":["拉尸袋：从柜里拖出 2 只低速小尸","低温：自身周围地面结霜，玩家移速 -15%"],"weak":"火 / 破坏冰柜","drop":"冷柜钥匙、尸袋（可做诱饵）","lore":"他管了 800 个抽屉，现在他自己想进哪一个都行。","visual":"深绿工装、棉手套、腰间一串钥匙、呼出的气是白的"},{"id":"z17","name":"X光技师尸","en":"Overexposure","zone":"z3","tier":"common","role":"光环 / 持续伤","hp":115,"spd":34,"dmg":12,"xp":13,"armor":1,"threat":3,"abilities":["辐射光环：半径 4 米内每秒 6 点伤害","过曝：死亡时爆发一次强光，短暂致盲"],"weak":"远程点杀 / 防辐射服","drop":"铅板（护甲材料）、胶片","lore":"他拍了三十年片子，最后一张是自己的。","visual":"铅围裙、护目镜、手里举着发光的 X 光片"},{"id":"z18","name":"精神科病患尸","en":"Ward 9","zone":"z3","tier":"common","role":"不可预测","hp":90,"spd":52,"dmg":26,"xp":13,"armor":0,"threat":3,"abilities":["折线冲刺：每 2 秒随机换向，难以预判","尖叫：吸引 5 米内尸群"],"weak":"范围控制 / 火线封锁","drop":"约束带、病历（剧情碎片）","lore":"9 号病房的病人，是唯一一个在爆发前就说出'他们要回来了'的人。","visual":"病号服、赤脚、手腕缠着断掉的约束带、头一直偏着"},{"id":"z19","name":"防化兵尸","en":"Hazmat","zone":"z4","tier":"common","role":"毒域 / 高抗","hp":260,"spd":30,"dmg":28,"xp":16,"armor":3,"threat":4,"abilities":["毒气云：移动时留下 3 秒毒雾，持续掉血","密封服：免疫燃烧与毒气"],"weak":"电弧（破坏滤罐）/ 穿刺","drop":"滤罐、防化服（高级护甲）","lore":"他穿这身衣服来救人。救到最后，衣服比他活得久。","visual":"黄色防化服、黑色面罩、背后气瓶、面罩上有手印"},{"id":"z20","name":"储罐工尸","en":"Pressure","zone":"z4","tier":"common","role":"自爆 / 地形","hp":180,"spd":34,"dmg":70,"xp":16,"armor":2,"threat":4,"abilities":["殉爆：死亡时爆炸，留下 5 秒火池","超压：血量低于 30% 时移动 +40%"],"weak":"远程引爆 / 击退到空地","drop":"压力阀、燃料罐","lore":"他一辈子在跟压力打交道。最后没扛住。","visual":"灰蓝工装、肩扛阀门、皮肤下有橙色裂纹、耳朵流血"},{"id":"z21","name":"化验员尸","en":"Reagent","zone":"z4","tier":"common","role":"远程投掷","hp":130,"spd":36,"dmg":24,"xp":15,"armor":1,"threat":3,"abilities":["投掷试管：抛物线酸液，落地形成 2 秒腐蚀区","腐蚀：被命中后护甲 -1"],"weak":"快速贴近 / 打爆手中试管","drop":"试剂瓶（可做酸弹）","lore":"她配了十年试剂。现在她把自己也配进去了。","visual":"白大褂、护目镜、胸前插满试管、手指被腐蚀成黑色"},{"id":"z22","name":"消防员尸","en":"Backdraft","zone":"z4","tier":"common","role":"火攻 / 火抗","hp":240,"spd":34,"dmg":34,"xp":17,"armor":3,"threat":4,"abilities":["喷火：扇形 5 米火焰，留下火线","火抗：火焰伤害 -80%，但怕电"],"weak":"电弧 / 水（净水可灭火）","drop":"消防斧、空气呼吸器","lore":"他冲进火场 300 次，最后一次没出来——但火跟他一起出来了。","visual":"焦黑消防服、破损面罩、斧刃发红、背上还在冒烟"},{"id":"z23","name":"污水厂尸","en":"Sump","zone":"z4","tier":"common","role":"潜行 / 破甲","hp":210,"spd":40,"dmg":30,"xp":16,"armor":2,"threat":4,"abilities":["水面潜行：从污水里突然爬出，首次攻击必中","腐蚀体液：攻击使玩家护甲耐久 -30%"],"weak":"照亮水面 / 远程预射","drop":"污泥样本（研究材料）","lore":"他每天处理这座城的脏东西。现在他就是。","visual":"涉水裤、上半身赤裸、皮肤青灰、指甲缝里全是黑泥"},{"id":"z24","name":"无人机操作员尸","en":"Pilot","zone":"z4","tier":"common","role":"远程骚扰","hp":120,"spd":32,"dmg":18,"xp":16,"armor":1,"threat":4,"abilities":["操控无人机：本体躲在 15 米外，无人机投掷小炸弹","信号干扰：击落无人机后本体短暂眩晕"],"weak":"顺信号找本体 / 电磁","drop":"无人机残骸（可改装僚机）","lore":"他飞了八年航拍。现在他只想拍到自己回家的路。","visual":"冲锋衣、VR 眼镜、双手还在做摇杆动作、头顶悬着一架破无人机"},{"id":"z25","name":"桥隧铆工尸","en":"Riveter","zone":"z5","tier":"common","role":"破墙 / 重击","hp":420,"spd":32,"dmg":52,"xp":20,"armor":3,"threat":4,"abilities":["巨锤：对工事造成 3 倍伤害","铆钉喷射：远程扇形钢钉，破甲"],"weak":"绊线 / 集火腿部","drop":"铆钉枪（工事升级）、钢梁","lore":"他铆了半座桥。桥还在，他不在了。","visual":"厚重皮围裙、单眼护罩、肩扛气动铆钉枪、手臂粗得不成比例"},{"id":"z26","name":"跳桥者尸","en":"Faller","zone":"z5","tier":"common","role":"垂直伏击","hp":150,"spd":48,"dmg":40,"xp":18,"armor":0,"threat":4,"abilities":["高处坠落：从桥索/栏杆跃下，落点溅射","骨裂：落地后 2 秒内移动极快"],"weak":"注意头顶 / 击退落点","drop":"个人物品（剧情碎片）","lore":"他跳下去的时候，还没死。","visual":"深色外套、四肢扭曲、脚踝反折、脸上很平静"},{"id":"z27","name":"血色新娘尸","en":"The Bride","zone":"z5","tier":"common","role":"缠绕 / 拖拽","hp":190,"spd":50,"dmg":36,"xp":19,"armor":1,"threat":4,"abilities":["长裙缠绕：5 米内拉拽玩家，打断换弹","拖行：被缠住时持续拉向桥边"],"weak":"燃烧裙摆 / 侧向翻滚","drop":"婚戒（可换稀有物资）、头纱","lore":"婚礼没办成。她还是来了，穿着婚纱。","visual":"破损白纱、红色血迹沿裙摆蔓延、头纱遮脸、赤脚"},{"id":"z28","name":"婚礼司仪尸","en":"The Host","zone":"z5","tier":"common","role":"群体增益","hp":200,"spd":34,"dmg":26,"xp":19,"armor":2,"threat":5,"abilities":["咏唱：给 8 米内所有尸 +80 护盾，需 4 秒引导（可打断）","祝词：护盾存在时尸群免疫击退"],"weak":"打断咏唱 / 穿甲","drop":"麦克风（可录制诱饵声）","lore":"他主持过上千场婚礼。最后一场，新郎新娘都不在。","visual":"亮片西装、领结歪着、手持话筒、另一只手按在胸口"},{"id":"z29","name":"摄影记者尸","en":"Flash","zone":"z5","tier":"common","role":"致盲 / 标记","hp":140,"spd":44,"dmg":22,"xp":18,"armor":0,"threat":4,"abilities":["闪光：正面玩家致盲 1.5 秒","连拍：每 3 秒一次，被拍到会被全图标记 5 秒"],"weak":"背对 / 远程","drop":"相机存储卡（剧情）、闪光灯","lore":"他拍到过这座城最好的样子。现在他只拍尸潮。","visual":"摄影马甲、两台相机挂脖、右眼贴着取景器、左眼全黑"},{"id":"z30","name":"渡轮船长尸","en":"The Captain","zone":"z5","tier":"common","role":"全图召唤","hp":300,"spd":28,"dmg":34,"xp":21,"armor":3,"threat":5,"abilities":["汽笛：每 20 秒拉响，召唤全图 6 只普通尸向桥头聚集","撞角：沿桥面直线冲撞，撞断护栏"],"weak":"破坏汽笛 / 集火","drop":"船长钥匙、航道图（区域解锁）","lore":"他答应过要把最后一批人送到南岸。船沉了，他还在开。","visual":"旧式船长制服、白胡子、手握铜质汽笛、脚边拖着船锚"},{"id":"z31","name":"培养槽实验体","en":"Vat Subject","zone":"z6","tier":"common","role":"多臂 / 分裂","hp":700,"spd":38,"dmg":56,"xp":26,"armor":3,"threat":5,"abilities":["多臂：同时攻击两个方向","破裂：血量 50% 时分裂出一只半身小尸"],"weak":"电离 / 打碎维生管","drop":"维生液（感染值解药原料）","lore":"编号 07，性别不明，档案上写着「预计失败」。","visual":"琥珀色培养液、半透明皮肤、胸腔外露管线、四条不等长的手臂"},{"id":"z32","name":"菌毯宿主尸","en":"Mycelium","zone":"z6","tier":"common","role":"区域控制 / 回复","hp":820,"spd":26,"dmg":44,"xp":27,"armor":4,"threat":5,"abilities":["铺设菌毯：脚下 4 米范围减速 50%","共生：站在菌毯上每秒回血 2%"],"weak":"火焰烧毯 / 拉出菌毯","drop":"菌核（制作诱饵/缓释药）","lore":"它不再是一个人。它是这一层楼的地板。","visual":"躯干被菌丝覆盖、面部只剩一张嘴、手指间连着菌索、拖行前进"},{"id":"z33","name":"尸核守卫","en":"Core Guard","zone":"z6","tier":"common","role":"护盾 / 守点","hp":900,"spd":32,"dmg":60,"xp":28,"armor":4,"threat":5,"abilities":["护盾核心：背后悬浮尸核，未破坏前免疫远程伤害","核爆：尸核被击碎时爆炸，范围 5 米"],"weak":"绕后打核 / 电磁","drop":"尸核碎片（高级余烬）","lore":"它守的不是门。它守的是母巢的心跳。","visual":"巨大躯干、背部悬浮琥珀色核心、四肢被菌丝吊着、没有头"},{"id":"z34","name":"寄生蜂尸","en":"Wasp Host","zone":"z6","tier":"common","role":"召唤 / 附身","hp":600,"spd":46,"dmg":38,"xp":26,"armor":2,"threat":5,"abilities":["喷射幼虫：吐出 3 只幼虫，附着后持续掉血","寄生：幼虫存活 10 秒后成长为小尸"],"weak":"范围燃烧 / 优先清幼虫","drop":"幼虫囊（研究材料）","lore":"她的腹腔里，养着一整个排。","visual":"腹部异常膨胀、皮肤下有东西在动、嘴边挂着卵鞘、四肢瘦得只剩骨头"},{"id":"z35","name":"缝合体","en":"Stitchwork","zone":"z6","tier":"common","role":"多阶段 / 重型","hp":1100,"spd":34,"dmg":66,"xp":30,"armor":4,"threat":5,"abilities":["三段生命：每段由一具尸体主导，动作模式不同","缝合线：被切断后掉落一段，独立爬行攻击"],"weak":"切断缝合线 / 集中一条腿","drop":"缝合线（工事材料）、三张工牌","lore":"三具尸体，一件外套。谁都不想先走。","visual":"三具躯干缝合、六条腿、三张脸朝不同方向、缝线处渗着琥珀色"},{"id":"z36","name":"母巢信使","en":"Herald","zone":"z6","tier":"common","role":"全图标记 / 不可阻挡","hp":500,"spd":54,"dmg":20,"xp":25,"armor":2,"threat":5,"abilities":["鸣叫：全图标记玩家位置 8 秒","不可阻挡：免疫控制与击退，只会直走"],"weak":"快速击杀 / 躲入光源","drop":"信使腺体（可制作反标记道具）","lore":"它不攻击。它只是告诉所有人，你在哪。","visual":"无眼、颈部拉长、胸腔发出琥珀色光、四肢细长如枝"},{"id":"e01","name":"三十单·暴走骑手王","en":"Thirty Orders","zone":"z1","tier":"elite","role":"精英·冲撞","hp":2200,"spd":62,"dmg":70,"xp":120,"armor":2,"threat":6,"abilities":["火线冲撞：身后留下 8 米燃烧轨迹","超时惩罚：血量越低速度越快，最高 +80%","电池殉爆：死亡时三次连环爆炸"],"weak":"引到空地 / 冰霜减速","drop":"改装电瓶（永久 +1 灯塔电量）、头盔","lore":"系统显示：您已超时 29 天。他还在跑。","visual":"黄色骑行服烧成焦黑、保温箱裂开露出琥珀色结晶、前轮只剩钢圈"},{"id":"e02","name":"铁哨·黑警长","en":"Iron Whistle","zone":"z2","tier":"elite","role":"精英·指挥","hp":2600,"spd":40,"dmg":60,"xp":130,"armor":4,"threat":6,"abilities":["列队：把周围尸群排成三排推进，前排获得护盾","哨令：每 10 秒召唤一波 5 只通勤尸","警棍格挡：正面 80% 减伤"],"weak":"绕后 / 断哨 / 穿甲","drop":"警用盾（可制作工事盾墙）、哨子","lore":"他守的最后一个岗，是地铁站的闸机口。","visual":"黑色警用风衣、警徽被血糊住、左手盾右手棍、脸只剩半张"},{"id":"e03","name":"白医·无痛","en":"Painless","zone":"z3","tier":"elite","role":"精英·治疗","hp":2400,"spd":38,"dmg":54,"xp":135,"armor":3,"threat":6,"abilities":["群体麻醉：半径 6 米内玩家持续失明与减速","回春：给周围尸群每秒 3% 治疗","手术刀扇：投掷 5 把旋转手术刀"],"weak":"毒气 / 电磁 / 拉出麻醉圈","drop":"麻醉面罩（免疫毒雾）、手术刀组","lore":"她的病人从来没有喊过疼。一个都没有。","visual":"沾血手术服、绿色口罩、眼眶空洞、十指全是缝合线"},{"id":"e04","name":"毒罐·格林","en":"Green Can","zone":"z4","tier":"elite","role":"精英·毒域","hp":3200,"spd":32,"dmg":66,"xp":150,"armor":4,"threat":7,"abilities":["毒域：自身周围 7 米持续毒伤，燃烧无效","罐砸：投掷腐蚀罐，落地形成 6 秒酸池","滤罐再生：每 15 秒恢复 8% 生命（可打断）"],"weak":"电磁破滤罐 / 远程集火","drop":"巨型滤罐（制作毒气免疫模块）","lore":"他把整片园区的泄漏都吸进了肺里。现在他呼出来的就是园区。","visual":"三米高防化服、背后四个并联气瓶、面罩里全是黄绿色液体"},{"id":"e05","name":"断桥力士·锚","en":"Anchor","zone":"z5","tier":"elite","role":"精英·破阵","hp":3600,"spd":36,"dmg":88,"xp":165,"armor":5,"threat":7,"abilities":["船锚横扫：一击摧毁一整段路障","钩索：把玩家拉到桥边，接坠落判定","桥索震荡：跳起砸地，全桥短暂失衡"],"weak":"绊线 / 击退到桥索缺口","drop":"船锚（终极工事材料）、桥索钢缆","lore":"桥断的那晚，他抓着锚链，没让自己掉下去。也没让别人过去。","visual":"赤裸上身、皮肤石化、肩扛船锚、脚踝锁着断链"},{"id":"e06","name":"双生实验体·壹贰","en":"Twin 01/02","zone":"z6","tier":"elite","role":"精英·双体","hp":3000,"spd":44,"dmg":64,"xp":170,"armor":3,"threat":7,"abilities":["双体同频：两只共享血量，必须同时压制","互换：血量低于 30% 时交换位置并回满护盾","共鸣：一只死亡，另一只狂暴 +100% 攻速"],"weak":"范围伤害同时打 / 火线隔断","drop":"共鸣核心（余烬上限 +20）","lore":"编号 01 和 02。档案上写着：不建议分开饲养。","visual":"两个瘦长人形、背部用管线相连、动作完全同步、一个睁眼一个闭眼"},{"id":"b01","name":"十八轮·车王","en":"EIGHTEEN WHEELS","zone":"z1","tier":"boss","role":"BOSS·冲撞","hp":12000,"spd":40,"dmg":110,"xp":600,"armor":6,"threat":8,"abilities":["阶段一·巡路：沿高速来回冲撞，撞飞路障","阶段二·甩挂：甩动挂车横扫半屏，掉落轮胎滚雷","阶段三·解体：驾驶室打开，司机本体爬出，速度翻倍","常驻：每 30 秒召唤 3 只骑手尸"],"weak":"引诱撞向油罐 / 打爆轮胎 / 阶段三集火本体","drop":"十八轮引擎（据点发电机核心）、车王徽章","lore":"他到死都在赶最后一趟货。货是什么，没人敢打开。","visual":"卡车头与司机半融合、挡风玻璃里嵌着一张脸、十八个轮胎烧着、排气管喷琥珀色火星"},{"id":"b02","name":"回声·隧道蠕行者","en":"ECHO","zone":"z2","tier":"boss","role":"BOSS·声呐","hp":15000,"spd":44,"dmg":100,"xp":650,"armor":5,"threat":8,"abilities":["声呐脉冲：全场波纹，被扫到即暴露位置 6 秒","黑暗：周期性熄灭所有灯，仅保留玩家光源","天花板突袭：从任意墙面/顶部冲出","阶段三：分裂成三节，分别从三个方向爬来"],"weak":"静止屏息 / 灯塔直射 / 打断声呐","drop":"回声腺体（夜视模块）、隧道钥匙","lore":"它曾是一整列地铁的人。现在它用整条隧道呼吸。","visual":"数十具身体沿隧道壁融合、正中一张横贯车厢的脸、口中伸出铁轨般的牙"},{"id":"b03","name":"无痛院长","en":"THE DIRECTOR","zone":"z3","tier":"boss","role":"BOSS·领域","hp":17000,"spd":36,"dmg":96,"xp":700,"armor":5,"threat":9,"abilities":["麻醉领域：全场移动减速 40%，需打碎四角的麻醉机解除","查房：召唤护士队列，给本体回血","手术刀雨：从天而降的刀阵，按地面红光预警","阶段三：把玩家拖入手术台，限时 20 秒挣脱"],"weak":"先拆四角麻醉机 / 打断回血 / 电弧","drop":"院长门禁卡（解锁地下三层）、麻醉免疫模块","lore":"他在崩溃那天锁上了大门，说'里面的人更需要我'。","visual":"白大褂拖地、无影灯从背后长出、口罩上画着笑脸、手是十把手术刀"},{"id":"b04","name":"剧毒之母·格林","en":"MOTHER GREEN","zone":"z4","tier":"boss","role":"BOSS·毒潮","hp":20000,"spd":30,"dmg":104,"xp":760,"armor":6,"threat":9,"abilities":["毒潮：全场黄绿雾浪，需站上高台/灯照区","爆罐：投掷三个储罐，形成三角毒区","产卵：从背部喷出 4 只防化兵尸","阶段三：外壳破裂，露出核心，毒伤翻倍但防御归零"],"weak":"电磁 / 打爆背部气瓶 / 阶段三集火核心","drop":"母巢毒囊（毒抗血清配方）、格林工牌","lore":"泄漏那天她留在阀门间，说要手动关阀。阀关了。她没出来。","visual":"五米高的防化服身影、腹腔是透明储罐、里面漂着人形、头顶排气口喷毒"},{"id":"b05","name":"血月新郎·赤","en":"CRIMSON","zone":"z5","tier":"boss","role":"BOSS·斩击","hp":22000,"spd":48,"dmg":120,"xp":820,"armor":5,"threat":9,"abilities":["月牙斩：三连金色斩击波，可跳跃躲避","血月：全场转红，尸群攻速 +40%","牵新娘：召唤血色新娘缠绕玩家","阶段三：拔刀居合，全屏一条必闪红线"],"weak":"斩击后摇 / 冰霜 / 打断牵线","drop":"血色婚戒（暴击 +15%）、武士刀「赤」","lore":"宾客一个都没来。他等了 29 天，等到月亮变红。","visual":"破损白西装、胸口插着婚戒盒、手持长刀、背后浮着一轮血月"},{"id":"b06","name":"零号病人·余烬之母","en":"PATIENT ZERO","zone":"z6","tier":"boss","role":"最终 BOSS·全能","hp":30000,"spd":42,"dmg":130,"xp":1200,"armor":7,"threat":10,"abilities":["灰烬领域：全场菌毯，站上即减速并持续掉血","模仿：复制玩家当前最强技能反向释放","母巢召唤：每阶段召唤 2 只精英（车王/黑警长/无痛/格林随机）","最终阶段：熄灭全场灯光 30 秒，只剩她身上的余烬"],"weak":"灯塔全功率 / 打断模仿 / 清理菌毯核心","drop":"余烬之心（结局道具）、沈星工牌","lore":"她不是零号病人。她只是第一个说'别关灯'的人。沈星在第四层听见了她。","visual":"由灰烬与火焰构成的人形、脸部是无数张重叠的嘴、胸口嵌着一枚实习生工牌、背后展开菌丝翅膀"}]};
+
+const ZONE_MAP = {};
+DATA.zones.forEach(z => ZONE_MAP[z.id] = z);
+
+/* ---------- hero: naming ---------- */
+(function(){
+  const grid = document.getElementById('nameGrid');
+  const rec = DATA.naming.recommended;
+  const cards = DATA.naming.candidates.map((c,i) => {
+    const best = c.name === rec;
+    return `<article class="name-card ${best?'best':''}">
+      <h3>${c.name}</h3>
+      <div class="nen">${c.en}</div>
+      <p class="nnote">${c.note}</p>
+      <span class="nidx">${String(i+1).padStart(2,'0')}</span>
+    </article>`;
+  }).join('');
+  grid.innerHTML = cards;
+})();
+
+/* ---------- world ---------- */
+(function(){
+  const mechs = [
+    { n:'01', t:'灰烬病毒 X-7', en:'THE VIRUS', d:'研究所停电 11 分钟，一个本该销毁的样本泄漏。它沿骨髓与神经改写宿主，留下肌肉记忆，抹掉判断与痛觉。' },
+    { n:'02', t:'持续强光', en:'LIGHT', d:'病毒结晶对强光敏感。被灯塔直射 3 秒以上，结晶失活，宿主行动迟滞。这是人类唯一守得住的规则。' },
+    { n:'03', t:'余烬', en:'EMBER', d:'感染者体内的结晶在高温焚烧时释放高密度能量，冷却后凝成琥珀色颗粒。它是这个世界唯一还在稳定供能的燃料。' },
+    { n:'04', t:'职业记忆', en:'MEMORY', d:'宿主会一遍遍重复生前的事：收费、指挥、手术、唱歌。每一种职业，都是一套可以被读懂的战术语言。' }
+  ];
+  document.getElementById('mechGrid').innerHTML = mechs.map(m =>
+    `<div class="mech"><div class="mnum">${m.n}</div><h3>${m.t}<span>${m.en}</span></h3><p>${m.d}</p></div>`).join('');
+
+  document.getElementById('timeline').innerHTML = DATA.lore.timeline.map((t,i) =>
+    `<div class="tl ${i>=5?'hot':''}"><b>${t.d}</b><p>${t.t}</p></div>`).join('');
+
+  const imgs = { z1:'zone_highway', z2:'zone_metro', z3:'zone_hospital', z4:'zone_chem', z5:'zone_bridge', z6:'zone_nest' };
+  document.getElementById('zoneGrid').innerHTML = DATA.zones.map(z =>
+    `<article class="zone">
+      <div class="zone-img"><img src="assets/web/${imgs[z.id]}.jpg" alt="${z.name}"><span class="zone-day">${z.day}</span>
+        <div class="zone-name">${z.name}<em>${z.en}</em></div></div>
+      <div class="zone-body"><p>${z.desc}</p>
+        <div class="zone-haz"><b>环境</b><span>${z.hazard}</span></div>
+      </div>
+    </article>`).join('');
+})();
+
+/* ---------- protagonist ---------- */
+(function(){
+  const P = DATA.protagonist;
+  document.getElementById('palette').innerHTML = P.palette.map(c =>
+    `<div class="sw"><i style="background:${c.hex}"></i><b>${c.name}</b>${c.hex}</div>`).join('');
+
+  document.getElementById('appearance').innerHTML = P.appearance.map((a,i) =>
+    `<li><b>${String(i+1).padStart(2,'0')}</b><span>${a}</span></li>`).join('');
+  document.getElementById('silhouette').textContent = P.silhouette;
+
+  document.getElementById('triad').innerHTML = `
+    <div><span>性格 / PERSONALITY</span><p>${P.personality.join('<br>')}</p></div>
+    <div><span>缺陷 / FLAW</span><p>${P.flaw}</p></div>
+    <div><span>动机 / MOTIVE</span><p>${P.motive}</p></div>`;
+
+  document.getElementById('combat').innerHTML = Object.entries({
+    '战斗风格':P.combat.style,'主武器':P.combat.weapon,'核心道具':P.combat.tool,'近战':P.combat.melee
+  }).map(([k,v]) => `<div><span>${k}</span><p>${v}</p></div>`).join('');
+
+  const stats = [
+    ['生命', P.stats.hp, 100], ['体力', P.stats.stamina, 100],
+    ['移速', P.stats.moveSpeed, 100], ['负重', P.stats.carry, 8],
+    ['光照半径', P.stats.lightRange, 300]
+  ];
+  document.getElementById('stats').innerHTML = stats.map(([k,v,max]) =>
+    `<div class="stat"><span>${k}</span><div class="bar"><i style="width:${Math.min(100, v/max*100)}%"></i></div><b>${v}</b></div>`).join('');
+
+  document.getElementById('coreRow').innerHTML = `
+    <div class="core-card"><span>被动 / PASSIVE</span><h4>${P.passive.name}</h4><p>${P.passive.text}</p></div>
+    <div class="core-card"><span>核心资源 / CORE</span><h4>${P.core.name}</h4><p>${P.core.text}</p></div>`;
+
+  document.getElementById('skills').innerHTML = P.skills.map(s =>
+    `<div class="skill" style="--sc:${s.color}"><h4>${s.branch}</h4><div class="sen">BRANCH</div>
+      <ul>${s.nodes.map(n => `<li><b>L${n.lv}</b><span><strong style="color:var(--bone);font-weight:500">${n.name}</strong> · ${n.text}</span></li>`).join('')}</ul></div>`).join('');
+
+  document.getElementById('ult').innerHTML = `
+    <div class="un">${P.ultimate.name}<small>ULTIMATE · CD ${P.ultimate.cd}s</small></div>
+    <p><b>展开灯塔全功率照射 15 秒：</b>全屏感染者被点燃并减速 50%，范围内友军获得「归航」——移动速度 +20%，感染值停止增长。</p>`;
+
+  document.getElementById('gear').innerHTML = P.gear.map(g =>
+    `<div><span>${g.tier}</span><h5>${g.name}</h5><p>${g.note}</p></div>`).join('');
+
+  document.getElementById('lines').innerHTML = P.lines.map((l,i) =>
+    `<div><b>LINE ${String(i+1).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+})();
+
+/* ---------- bestiary ---------- */
+(function(){
+  const TIER_LABEL = { common:'普通', elite:'精英', boss:'BOSS' };
+  const grid = document.getElementById('zgrid');
+  const shown = document.getElementById('shownCount');
+  const empty = document.getElementById('empty');
+  let tier = 'all', zone = 'all', q = '', sort = 'default';
+
+  document.getElementById('zoneChips').innerHTML =
+    `<button class="chip zonechip on" data-zone="all">全部区域</button>` +
+    DATA.zones.map(z => `<button class="chip zonechip" data-zone="${z.id}">${z.name}</button>`).join('');
+
+  function pips(n){
+    let s = '';
+    for(let i=0;i<10;i++) s += `<i class="${i<n?'f':''}"></i>`;
+    return s;
+  }
+
+  function card(z){
+    const zn = ZONE_MAP[z.zone];
+    return `<article class="zcard ${z.tier}" data-id="${z.id}">
+      <div class="ztop"><span class="badge ${z.tier}">${TIER_LABEL[z.tier]}</span>
+        <span class="zone-tag">${zn.name}</span><span class="threat">${pips(z.threat)}</span></div>
+      <h4>${z.name}<em>${z.en}</em></h4>
+      <div class="zrole">${z.role}</div>
+      <div class="statrow">
+        <div><span>血量</span><b>${z.hp}</b></div>
+        <div><span>速度</span><b>${z.spd}</b></div>
+        <div><span>伤害</span><b>${z.dmg}</b></div>
+        <div><span>护甲</span><b>${z.armor}</b></div>
+        <div><span>经验</span><b>${z.xp}</b></div>
+      </div>
+      <ul class="abil">${z.abilities.slice(0,2).map(a => `<li><b>▸</b><span>${a}</span></li>`).join('')}</ul>
+      <div class="kv"><span>弱点</span><p>${z.weak}</p></div>
+      <div class="kv drop"><span>掉落</span><p>${z.drop}</p></div>
+      <p class="zlore">「${z.lore}」</p>
+      <div class="open"><span>威胁 ${z.threat}/10</span><b>完整档案 →</b></div>
+    </article>`;
+  }
+
+  function render(){
+    let list = DATA.zombies.filter(z => (tier==='all'||z.tier===tier) && (zone==='all'||z.zone===zone));
+    if(q){
+      const k = q.toLowerCase();
+      list = list.filter(z => (z.name+z.en+z.role+z.abilities.join('')+z.drop+z.lore+z.weak).toLowerCase().includes(k));
+    }
+    if(sort==='threat') list = list.slice().sort((a,b)=>b.threat-a.threat || b.hp-a.hp);
+    if(sort==='hp') list = list.slice().sort((a,b)=>b.hp-a.hp);
+    grid.innerHTML = list.map(card).join('');
+    shown.innerHTML = `显示 <b>${list.length}</b> / 48`;
+    empty.style.display = list.length ? 'none' : 'block';
+    grid.style.display = list.length ? 'grid' : 'none';
+    document.querySelectorAll('.zcard').forEach(c => c.addEventListener('click', () => openModal(c.dataset.id)));
+  }
+
+  document.getElementById('tierChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    tier = b.dataset.tier;
+    document.querySelectorAll('#tierChips .chip').forEach(x=>x.classList.toggle('on', x===b));
+    render();
+  });
+  document.getElementById('zoneChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    zone = b.dataset.zone;
+    document.querySelectorAll('#zoneChips .chip').forEach(x=>x.classList.toggle('on', x===b));
+    render();
+  });
+  document.getElementById('search').addEventListener('input', e => { q = e.target.value.trim(); render(); });
+  document.getElementById('sort').addEventListener('change', e => { sort = e.target.value; render(); });
+
+  render();
+})();
+
+/* ---------- loop ---------- */
+(function(){
+  const res = [
+    ['EMBER','余烬','灯塔、电网、炮塔唯一的燃料。烧尸体才有，天亮前必须捡回来。'],
+    ['SCRAP','废铁','工事、弹药、改装件的通用材料。拆尸体、拆车、拆家。'],
+    ['AMMO','弹药','按口径分三种。省着打，或者用余烬换。'],
+    ['MED','药品','压制感染值。不能治愈，只能买时间。'],
+    ['FOOD','罐头','据点人口每天消耗。救人之前先算库存。'],
+    ['WATER','净水','灭火、降温、恢复体力。化工区唯一能压毒的东西。']
+  ];
+  document.getElementById('resGrid').innerHTML = res.map(r =>
+    `<div class="res"><span>${r[0]}</span><h5>${r[1]}</h5><p>${r[2]}</p></div>`).join('');
+
+  const fac = [
+    ['灯塔','LIGHT','照亮半径即安全区，可接入电网。','核心'],
+    ['电网','GRID','路障通电，接触者持续触电并减速。','控场'],
+    ['路障','WALL','可修复、可加高，决定 BOSS 的走位路线。','防线'],
+    ['自动弩','TURRET','优先攻击最近目标，耗弹。','输出'],
+    ['净水器','WATER','产出净水，压制感染值。','生存'],
+    ['医疗台','MED','每日两次压制感染，可救回濒死幸存者。','续航']
+  ];
+  document.getElementById('facGrid').innerHTML = fac.map(f =>
+    `<div><h5>${f[0]}</h5><span>${f[1]}</span><p>${f[2]}</p></div>`).join('');
+
+  const sys = [
+    ['感染值','被咬后持续上升，到 100 异化。药品只能压，不能清零。','每次受伤都在赌'],
+    ['天气','酸雨腐蚀护甲、血月强化尸群、大雾削弱光照。','每晚随机'],
+    ['变异','每夜尸潮后，同一职业可能获得新特性：装甲、疾行、酸液。','同一种尸，第二晚可能不一样'],
+    ['幸存者','救回的人进据点分工：发电、种菜、修墙，也消耗食物。','人是最贵的资源']
+  ];
+  document.getElementById('sysGrid').innerHTML = sys.map((s,i) =>
+    `<div style="--lc:${['#ff7a3d','#6fd3e8','#b6c24a','#b4574f'][i]}"><h5>${s[0]}</h5><p>${s[1]}</p><small>${s[2]}</small></div>`).join('');
+
+  const camp = [
+    ['D1–D5','废弃高速','十八轮·车王','建立第一个可过夜的据点','车辆残骸阻挡走位、晨雾降低能见度'],
+    ['D6–D10','感染地铁','回声·隧道蠕行者','恢复地铁供电，打通南北通道','黑暗与声音引怪、天花板突袭'],
+    ['D11–D15','末日医院','无痛院长','找到抑制剂配方，救出第一批幸存者','麻醉气体、感染值上限下降'],
+    ['D16–D22','化工禁区','剧毒之母·格林','关闭泄漏阀门，取得毒抗血清','燃烧失效、毒雾持续掉血'],
+    ['D23–D28','血月大桥','血月新郎·赤','护送车队过江，守住桥头 7 夜','强风影响弹道、桥索可被破坏'],
+    ['D29–D30','尸王母巢','零号病人·余烬之母','进入地下四层，找回那段 11 秒语音','菌毯减速、尸核护盾、灯光被熄灭']
+  ];
+  document.getElementById('campaignBody').innerHTML = camp.map(c =>
+    `<tr><td class="mono">${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td></tr>`).join('');
+})();
+
+/* ---------- modal ---------- */
+function openModal(id){
+  const z = DATA.zombies.find(x => x.id === id); if(!z) return;
+  const zn = ZONE_MAP[z.zone];
+  const TIER_LABEL = { common:'普通感染者', elite:'精英感染者', boss:'区域 BOSS' };
+  document.getElementById('modalBody').innerHTML = `
+    <div class="mtop"><span class="badge ${z.tier}">${TIER_LABEL[z.tier]}</span><span class="zone-tag">${zn.name} · ${zn.day}</span></div>
+    <h2>${z.name}</h2><div class="men">${z.en} / ${z.role}</div>
+    ${z.id==='b06' ? `<div class="mimg"><img src="assets/web/boss_zero.jpg" alt="余烬之母"></div>` : ''}
+    <div class="mstats">
+      <div><span>血量</span><b>${z.hp}</b></div><div><span>速度</span><b>${z.spd}</b></div>
+      <div><span>伤害</span><b>${z.dmg}</b></div><div><span>护甲</span><b>${z.armor}</b></div>
+      <div><span>威胁</span><b>${z.threat}/10</b></div>
+    </div>
+    <div class="mblock"><h3>行为机制 / BEHAVIOR</h3><ul>${z.abilities.map(a=>`<li><b>▸</b><span>${a}</span></li>`).join('')}</ul></div>
+    <div class="mblock"><h3>克制方式 / COUNTER</h3><p>${z.weak}</p></div>
+    <div class="mblock"><h3>掉落 / DROP</h3><p>${z.drop}</p></div>
+    <div class="mblock"><h3>美术关键字 / VISUAL</h3><p>${z.visual}</p></div>
+    <div class="mblock"><h3>档案 / LORE</h3><p>「${z.lore}」</p></div>`;
+  document.getElementById('overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('closeBtn').addEventListener('click', closeModal);
+document.getElementById('overlay').addEventListener('click', e => { if(e.target.id==='overlay') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+function closeModal(){
+  document.getElementById('overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ---------- nav / progress ---------- */
+(function(){
+  const bar = document.getElementById('progress');
+  const links = [...document.querySelectorAll('#navLinks a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  function upd(){
+    const h = document.documentElement;
+    const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p*100) + '%';
+    let cur = -1;
+    secs.forEach((s,i) => { if(s && s.getBoundingClientRect().top <= 140) cur = i; });
+    links.forEach((a,i) => a.classList.toggle('on', i===cur));
+  }
+  document.addEventListener('scroll', upd, {passive:true});
+  upd();
+})();
+</script>
+</body>
+</html>
